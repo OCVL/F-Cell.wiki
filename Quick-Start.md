@@ -35,3 +35,11 @@ To facilitate iORG analyses, we **highly recommend** running your dataset throug
 - `mask_format: "format string"`: The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata.
 - `image_format: "format string"`: The filename format of the averaged image associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
 - `recursive_search: (**true**/false)`: Whether or not to analyze the folder structure recursively from the user-selected folder.
+- `metadata: {}`: Parmaeters pertaining to a datasets' metadata.
+  - `type: ("text_file", "mat_file", "database")`: The source of non-filename based metadata.
+  - `metadata_format: "format string"`: The filename format, or database path of the metadata associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
+  - `fields_to_load: {}`: The fields to load from the metadata source. If not specified, will load all metadata from the file.
+    Currently internally handled fields are:
+    - `framestamps: "string"`: The original frame indices, or "framestamps" of the processed video data. Included to track which frames were dropped from the original video.
+    - `stimulus_sequence: "string"`: The stimulus status (on/off), per frame, of the video. Length must match framestamps, and be a column of true/false values.
+

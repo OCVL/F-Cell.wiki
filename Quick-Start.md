@@ -47,17 +47,17 @@ For advanced keys and their corresponding values, please see the [advanced secti
   - `fields_to_load: {}`: The column headers to load from the metadata source. If not specified, will load all columns from the file.
     - `framestamps: "header string"`: The frame indices, or "framestamps" of the processed video data. Included to track which frames were dropped from the original video; if the data has been pre-processed using F(Cell)'s pipeline, then this value should be **"FrameStamps"**.
 - `"analysis_params": {}`: Parameters determining how the provided video data is analyzed by F(Cell).
-  -`"display_params": {}`: Parameters relating to the display and saving of results.
-    -`"pop_summary_overlap":{}`: F(Cell) performs a cross query point summary of all iORG signals, or a "population summary", showing all videos in the analysis location overlapping. This section controls how the population summarized iORG signals from each video are displayed. 
-      -`"stimulus": (**true**/false)`: Displays all the iORG summary signals associated with a stimulus delivery
-      -`"control": (**true**/false)`: Displays all the iORG summary signals associated with a **no** stimulus delivery
-      -`"relative": (**true**/false)`: Displays all the iORG summary signals with the control summary subtracted from the stimulus.
-    -`"indiv_summary": {}`: If possible, F(Cell) performs a summary of the iORG signals from each query point, "individual summary", displaying the results in various ways, This section controls how the individual iORG summaries across *all* videos are displayed.
-      -`"histogram": (**true**/false)`: Displays the individual iORG summaries for each metric in a histogram.
-      -`"cumulative_histogram": (**true**/false)`: Displays the individual iORG summaries for each metric in a cumulative histogram.
-      -`"map_overlay": (**true**/false)`: Displays the individual iORG summaries for each metric as a color-coded overlay on the average image.
-    -`"saveas": ["list","of","extensions"]`: If defined, saves the figures as extensions provided. Default: ["png","svg"]
-    -`"pause_per_folder": (**true**/false)`: Pauses the script after each folder.
+  - `"display_params": {}`: Parameters relating to the display and saving of results.
+    - `"pop_summary_overlap":{}`: F(Cell) performs a cross query point summary of all iORG signals, or a "population summary", showing all videos in the analysis location overlapping. This section controls how the population summarized iORG signals from each video are displayed. 
+      - `"stimulus": (**true**/false)`: Displays all the iORG summary signals associated with a stimulus delivery
+      - `"control": (**true**/false)`: Displays all the iORG summary signals associated with a **no** stimulus delivery
+      - `"relative": (**true**/false)`: Displays all the iORG summary signals with the control summary subtracted from the stimulus.
+    - `"indiv_summary": {}`: If possible, F(Cell) performs a summary of the iORG signals from each query point, "individual summary", displaying the results in various ways, This section controls how the individual iORG summaries across *all* videos are displayed.
+      - `"histogram": (**true**/false)`: Displays the individual iORG summaries for each metric in a histogram.
+      - `"cumulative_histogram": (**true**/false)`: Displays the individual iORG summaries for each metric in a cumulative histogram.
+      - `"map_overlay": (**true**/false)`: Displays the individual iORG summaries for each metric as a color-coded overlay on the average image.
+    - `"saveas": ["list","of","extensions"]`: If defined, saves the figures as extensions provided. Default: ["png","svg"]
+    - `"pause_per_folder": (**true**/false)`: Pauses the script after each folder.
 
 
 

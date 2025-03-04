@@ -9,7 +9,6 @@ The base format of the configuration json has the following structure:
 {
   "version": "0.2",
   "description": "An example configuration JSON for F(Cell).",
-  "raw": { }
   "processed": { }
   "pipelined": { }
 }
@@ -25,21 +24,18 @@ This corresponds to the following key/value pairs, where options for each are in
 - `pipelined: {}`: Parameters relating to handling of data that has gone through F-Cell's pre-processing pipeline. Used for iORG analysis
 
 
-## Preparing your data for iORG analysis: Pipeline
+## Preparing your data for iORG analysis: Pre-Processing Pipeline
 To facilitate iORG analyses, we **highly recommend** running your dataset through our pre-analysis pipeline. The pipeline is designed to co-register all of your prior, separately registered video to a common reference, so that they can be easily analyzed in multiple dimensions. It also serves to automatically group videos based on their filename properties, for easier analysis and consideration of multiple groups. Basic configuration keys/values for this section are as follows:
 
 
-#### `processed` keys/values:
+#### Basic `processed` keys/values:
 
 - `video_format: "format string"`: The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
 - `mask_format: "format string"`: The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata.
 - `image_format: "format string"`: The filename format of the averaged image associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
 - `recursive_search: (**true**/false)`: Whether or not to analyze the folder structure recursively from the user-selected folder.
-- `metadata: {}`: Parmaeters pertaining to a datasets' metadata.
-  - `type: ("text_file", "mat_file", "database")`: The source of non-filename based metadata.
-  - `metadata_format: "format string"`: The filename format, or database path of the metadata associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
-  - `fields_to_load: {}`: The fields to load from the metadata source. If not specified, will load all metadata from the file.
-    Currently internally handled fields are:
-    - `framestamps: "string"`: The original frame indices, or "framestamps" of the processed video data. Included to track which frames were dropped from the original video.
-    - `stimulus_sequence: "string"`: The stimulus status (on/off), per frame, of the video. Length must match framestamps, and be a column of true/false values.
+- `metadata: {}`: Parameters pertaining to a datasets' metadata.
+  - `type: (**"config"**,"text_file", "mat_file", "database")`: The source of non-filename based metadata.
+  - `framestamps: "header string"`: The original frame indices, or "framestamps" of the processed video data. Included to track which frames were dropped from the original video.
+  - `stimulus_sequence: "header string"`: The stimulus status (on/off), per frame, of the video. Maximum must match framestamps, and be a column of true/false values.
 

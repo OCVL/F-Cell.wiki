@@ -1,1 +1,0 @@
-This page contains the full specification information for the F(Cell) JSON.

@@ -9,8 +9,8 @@ The base format of the configuration json has the following structure:
 {
   "version": "0.2",
   "description": "An example configuration JSON for F(Cell).",
-  "processed": { }
-  "pipelined": { }
+  "preprocessing": { }
+  "analyses": { }
 }
 ```
 
@@ -30,20 +30,43 @@ To facilitate iORG analyses, we **highly recommend** running your dataset throug
 
 #### Basic `preprocessing` keys/values:
 
-- `"video_format": "format string"`: The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
-- `"mask_format": "format string"`: The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata.
+| Key | Value | Options | Description |
+| :---: | :---: | :--------: | :---: |
+| `"video_format"` | `"string"` | "parse-augmented string" | The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
+| `"mask_format"` | `"string"` | "parse-augmented string" | The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata. |
 
 For advanced keys and their corresponding values, please see the [advanced section on the pre-processing pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre‐Processing-Pipeline).
 
-## Done pre-processing? Time for Analysis:
+## Time for Analysis:
 There are numerous parameters that can be used in iORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in Gaffney et. al; or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
 
+A basic analysis json section will contain a few json "objects" that looks like the following:
 
-#### Basic `analysis` keys/values:
+```json
+"analysis": {
+  "metadata": {
+  }   
+  "analysis_params": {
+    "display_params": {
+    }
+  }
+}
+```
 
-- `"video_format": "format string"`: The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
-- `"mask_format": "format string"`: The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata.
-- `"image_format": "format string"`: The filename format of the averaged image associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
+
+##### Base key/values (within `analysis` braces):
+
+| Key | Value | Options | Description |
+| :---: | :---: | :--------: | :---: |
+| `"video_format"` | `"string"` | "parse-augmented string" | The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
+| `"mask_format"` | `"string"` | "parse-augmented string" | The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata. |
+| `"mask_format"` | `"string"` | "parse-augmented string" | The filename format of the averaged image associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
+
+##### Metadata key/values (within `metadata` braces):
+
+| Key | Value | Options | Description |
+| :---: | :---: | :--------: | :---: |
+
 - `"metadata": {}`: Parameters pertaining to a datasets' metadata.
   - `metadata_format: "format string"`: The filename format, or database path of the metadata associated with a single acquisition. Uses tag formatting to extract file-specific metadata.
   - `stimulus_sequence: [integer list]`: The number of frames corresponding to the stimulus delivery pattern, in off/on sequence, that total to the total number of frames in the video. So, for a 150 frame video with a stimulus delivered at the 50th frame for 3 frames, this value would be [50, 3, 97].

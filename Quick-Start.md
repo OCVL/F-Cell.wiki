@@ -64,7 +64,7 @@ A basic analysis json section will contain a few json objects that look like the
 | `"mask_format"` | `"analysis"` | `"string"` | `parse-augmented string` | The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata. |
 | `"mask_format"` | `"analysis"` | `"string"` | `parse-augmented string` | The filename format of the averaged image associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
 | `"metadata"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters for the [metadata](basic-metadata-keys-and-values) associated with the dataset. 
-| `"analysis_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters determining how the provided video data is analyzed by F(Cell). Our quick start template uses the values described in [Gaffney et. al (2024)](https://doi.org/10.3389/fopht.2024.1373549) |
+| `"analysis_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters determining how the provided video data is analyzed by F(Cell). Our default values come from the values described in [Gaffney et. al (2024)](https://doi.org/10.3389/fopht.2024.1373549) |
 | `"display_params"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object inside `"analysis_params"` that defines what data will be [displayed](basic-display-keys-and-values) and how. |
 
 ### Basic metadata keys and values:

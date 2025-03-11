@@ -14,7 +14,7 @@ The pre-analysis pipeline is designed to co-register all of your prior, separate
 ### Pipeline parameters and descriptions:
 The pipeline has numerous parameters that govern how the data is processed. It is important to note that all parameters that act on the video data do so **only** for the pipeline. That is, any blur, ROI cropping, etc., is only used for the purposes of alignment.
 
-| Key | Parent Key | Type | Options (**default**) | Description |
+| Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"gaus_blur"` | `"pipeline_params"` | `float` | `0.0` | The amount of Gaussian blur to apply to each frame of a video and to each average image before alignment. Adding blur can help with robustness in datasets that consist of multi-modal photoreceptors or other complex structures that change from acquisition to acquisition. |
 | `"flat_field"` | `"pipeline_params"` | `boolean` | `(true/**false**)` | This key controls whether or not to flat-field the video data before performing registration. Can help with instances where the images were obtained slightly out of plane. |

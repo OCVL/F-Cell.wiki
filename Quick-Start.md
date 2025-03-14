@@ -40,7 +40,7 @@ To facilitate iORG analyses, we **highly recommend** running your dataset throug
 For advanced keys and their corresponding values, please see the [advanced section on the preanalysis pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre‐Analysis-Pipeline).
 
 ## Time for Analysis:
-There are numerous parameters that can be used in iORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in Gaffney et. al; or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
+There are numerous parameters that can be used in iORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in [Gaffney et. al](https://pubmed.ncbi.nlm.nih.gov/38984134/); or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
 
 A basic analysis json section will contain a few json objects that look like the following:
 

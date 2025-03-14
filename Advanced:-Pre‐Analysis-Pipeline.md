@@ -27,7 +27,7 @@ The pipeline has numerous parameters that govern how the data is processed. It i
 | `"output_folder"` | `"pipeline_params"` | `"string"` | `(**Functional Pipeline**, any)` | The folder that all results of the pipeline are placed in. |
 | `"group_by"` | `"pipeline_params"` | `"string"` | `(**null**)` | A string that defines data groups, in terms of dataset tags. These also correspond to the subfolders that are created within the output_folder. **Example 1:** `"({LocX},{LocY})"` (this would make subfolders corresponding to the X and Y locations embedded into dataset tags). **Example 2:** `"Modality"` (this would separate data into folders based on their modality). |
 | `"correct_torsion"` | `"pipeline_params"` | `boolean` | `(**true**, false)` | Determines if F(Cell) attempts to correct any residual torsion in the video data before co-registering it to other videos. |
-| `"intra_stack_xform"` | `"pipeline_params"` | `"string"` | `(**affine"*, rigid)` | The transform used to correct torsion **within** a video. |
-| `"inter_stack_xform"` | `"pipeline_params"` | `"string"` | `(**affine"*, rigid)` | The transform used to align **between** videos. |
+| `"intra_stack_xform"` | `"pipeline_params"` | `"string"` | `(**affine**, rigid)` | The transform used to correct torsion **within** a video. |
+| `"inter_stack_xform"` | `"pipeline_params"` | `"string"` | `(**affine**, rigid)` | The transform used to align **between** videos. |
 | `"custom "` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object used to submit custom commands to F(Cell). If you are interested in adding a algorithm that is custom to YOUR lab, please either submit an issue to this repository, or email Rob Cooper directly, detailing your request. |
 

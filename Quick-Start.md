@@ -73,7 +73,7 @@ A basic analysis json section will contain a few json objects that look like the
 | `"metadata_format"` | `"metadata"` | `"string"`   | `parse-augmented string` | The filename format, or database path of the metadata associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
 | `"stimulus_sequence"` | `"metadata"` | `[list]` | `integer frame numbers` | The number of frames corresponding to the stimulus delivery pattern, in off/on sequence, that total to the total number of frames in the video. So, for a 150 frame video with a stimulus delivered at the 50th frame for 3 frames, this value would be [50, 3, 97].|
 | `"fields_to_load"` | `"metadata"` | `JSON Object` | `none` | A JSON object holding key/value pairs of column headers useful for iORG analysis. If not specified, the software will load all columns within the file. |
-| `"framestamps"` | `"fields_to_load"` | `"string"` | The frame indices, or "framestamps" of the processed video data. Included to track which frames were dropped from the original video; if the data has been run through F(Cell)'s pipeline, then this value should be **"FrameStamps"**. |
+| `"framestamps"` | `"fields_to_load"` | `"string"` | `column string` | The column name of the frame indices, or "framestamps" of the processed video data. Included to track which frames were dropped from the original video; if the data has been run through F(Cell)'s pipeline, then this value should be **"FrameStamps"**. |
 
 ### Basic display keys and values:
 |Key | Parent Key | Type | Options | Description |

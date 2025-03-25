@@ -9,24 +9,7 @@ The base keys/values of the analysis JSON object follows a similar form as the [
 | `"queryloc_format"` | `"analysis"` | `"string"` | `parse-augmented string` | The filename format of the query locations associated with the datasets. These locations will be analyzed within and across each dataset. Uses [parse-based tag formatting](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) to extract file-specific metadata. |
 | `"recursive_search"` | `"analysis"` | `boolean` | `(true, **false**)` | If true, then F(Cell) will recursively search and include files that fit the format defined in `"image_format"`, `"video_format"`, and `"mask_format"` within the directories specified at launch. |
 | `"metadata"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters for the metadata associated with the dataset. See the [metadata page](https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline:-Metadata) for more information.
-| `"analysis_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters that govern how the datasets are run through the pre-analysis pipeline. See [analysis parameters](#analysis-parameters-and-descriptions). |
-| `"display_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters that govern how the datasets are displayed both during and after analysis. See [display parameters](#display-parameters-and-descriptions). |
+| `"analysis_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters that govern how the datasets are run through the pre-analysis pipeline. See [analysis parameters](https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters). |
+| `"display_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters that govern how the datasets are displayed both during and after analysis. See [display parameters](https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters). |
 
-## Analysis Parameters and Descriptions:
-There are numerous analysis parameters for F(Cell); broken into sections (JSON objects) based on their function. The list of keys for this section are as follows:
-| Key | Parent Key | Type | Options | Description |
-| :---: | :---: | :---: | :--------: | :--- |
-| `"modalities"` | `"analysis_params"` | `["string list"]` | `**null**` | A list of modality names parsed from the filename or metadata. If undefined, all detected modalities will be analyzed. |
-| `"gaus_blur"` | `"analysis_params"` | `float` | `0.0` | The amount of Gaussian blur to apply to each frame of a video before analysis. Adding blur can help with signal robustness in datasets that consist of multi-modal photoreceptors or other complex structures. |
-| `"mask_roi"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object holding the row, column, width, and height of the ROI used for analysis. |
-| `"r"` | `"mask_roi"` | `integer` | `(**0**)` | The starting row of the ROI crop. |
-| `"c"` | `"mask_roi"` | `integer` | `(**0**)` | The starting column of the ROI crop. |
-| `"width"` | `"mask_roi"` | `integer` | `(**-1**)` | The width of the ROI crop. -1 specifies the remaining width of the image. |
-| `"height"` | `"mask_roi"` | `integer` | `(**-1**)` | The height of the ROI crop. -1 specifies the remaining height of the image. |
-| `"output_folder"` | `"analysis_params"` | `"string"` | `(**Results**, any)` | The folder that all results of the pipeline are placed in. |
-| `"normalization"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object . |
-| `"segmentation"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object . |
-| `"exclusion_criteria"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object . |
-| `"standardization"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object . |
-| `"summary"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object . |
 

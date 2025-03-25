@@ -16,7 +16,7 @@ There are numerous analysis parameters for F(Cell); broken into sections (JSON o
 | `"summary"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object that defines how the ORG signals are summarized. See the [ORG summary](#org-summary) section below for detailed descriptions of accepted keys and values. |
 
 ## Data Normalization
-Before any analysis is performed, the dataset can be normalized to mitigate frame-to-frame variability in the dataset frame statistics. We allow numerous approaches for normalizing the dataset, including normalizing based on each frame's mean, median, or score. This normalization takes the dataset out of standard image units (A.U.). However, users may choose to rescale all normalized frames to an specific mean, median, or score. We find that this facilitates inter-dataset comparison, while also keeping the data in terms of image units.
+Before any analysis is performed, the dataset can be normalized to mitigate frame-to-frame variability in datasets' statistics. We allow numerous approaches for normalizing the frames of the dataset, including normalizing based on each frame's mean, median, or score. This normalization takes the dataset out of standard image units (A.U.). However, users may also choose to rescale all normalized frames to an specific mean, median, or score. We find that this facilitates inter-dataset comparison, while also keeping the data in terms of image units (usually A.U.).
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |

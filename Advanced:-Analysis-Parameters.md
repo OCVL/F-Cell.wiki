@@ -26,13 +26,18 @@ Before any analysis is performed, the dataset can be normalized to mitigate fram
 | `"rescale_std"` | `"normalization"` | `integer` | `**35**` | The standard deviation that each frame will be rescaled to after normalization. Only used with **score**. |
 
 ## Query Point Segmentation
+Following normalization, an ORG signal is extracted at each query point over time. How these signals are extracted is governed by this section.
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"refine_to_ref"` | `"segmentation"` | `boolean` | `(**true**, false)` | |
 
 ## Signal Standardization
 After an ORG signal has been extracted from each query point, the signal can be standardized based on a number of signal properties. The goal of this step is to relativize each ORG to some point in time, e.g. the beginning of the acquisition, or preceding stimulus delivery.
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"method"` | `"normalization"` | `"string"` | `(**mean_sub**, std, linear_std, linear_vast, relative_change, none)` | The method used to standardize each ORG signal. Early versions of our work used "std", which standardized the signal (subtracts the mean, divides by the standard deviation). Our current approach (mean_sub) merely subtracts the mean from each signal. The details of each are described [below](#standardization-methods). |
+| `"method"` | `"standardization"` | `"string"` | `(**mean_sub**, std, linear_std, linear_vast, relative_change, none)` | The method used to standardize each ORG signal. Early versions of our work used "std", which standardized the signal (subtracts the mean, divides by the standard deviation). Our current approach (mean_sub) merely subtracts the mean from each signal. The details of each are described [below](#standardization-methods). |
+| `"type"` | `"standardization"` | `"string"` | `(**stim-relative**, absolute)` | How the window of time used for standardization is determined. By default, we use stim-relative, which makes all values in the following sections measured relative to when the stimulus is delivered. |
 
 ### Standardization Methods
 #### Mean subtraction (`mean_sub`):

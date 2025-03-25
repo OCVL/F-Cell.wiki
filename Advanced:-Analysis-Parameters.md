@@ -20,10 +20,10 @@ Before any analysis is performed, the dataset can be normalized to mitigate fram
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"method"` | "normalization"` | `"string"` | (**score**, mean, median, none) | The method used for normalization. Each frame in a dataset will be divided (or, for score, standardized) by this value. |
-| `"rescaled"` | "normalization"` | `boolean` | (**true**, false) | After normalization, F(Cell) can rescale each frame to the dataset-wide method, or to specified values. |
-| `"rescale_mean"` | "normalization"` | `integer` | **70** | The mean that each frame will be rescaled to after normalization. |
-| `"rescale_std"` | "normalization"` | `integer` | **35** | The standard deviation that each frame will be rescaled to after normalization. Only used with **score**. |
+| `"method"` | `"normalization"` | `"string"` | `(**score**, mean, median, none)` | The method used for normalization. Each frame in a dataset will be divided (or, for score, standardized) by this value. |
+| `"rescaled"` | `"normalization"` | `boolean` | `(**true**, false)` | After normalization, F(Cell) can rescale each frame to the dataset-wide method, or to specified values. |
+| `"rescale_mean"` | `"normalization"` | `integer` | `**70**` | The mean that each frame will be rescaled to after normalization. |
+| `"rescale_std"` | `"normalization"` | `integer` | `**35**` | The standard deviation that each frame will be rescaled to after normalization. Only used with **score**. |
 
 ## Signal Standardization
 

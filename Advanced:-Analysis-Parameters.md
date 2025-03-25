@@ -16,7 +16,7 @@ There are numerous analysis parameters for F(Cell); broken into sections (JSON o
 | `"summary"` | `"analysis_params"` | `JSON Object` | `null` | A JSON object that defines how the ORG signals are summarized. See the [ORG summary](#org-summary) section below for detailed descriptions of accepted keys and values. |
 
 ## Data Normalization
-Before any analysis is performed, the dataset can be normalized to mitigate frame-to-frame variability in the dataset frame statistics. We allow numerous approaches for normalizing the dataset, including normalizing each frame's mean, median, or score to the dataset's mean, median, or score. This normalization takes the dataset out of image units (A.U.). However, users may choose to rescale all normalized frames to an specific mean, median, or score. We find that this facilitates inter-dataset comparison, while also keeping the data in terms of image units.
+Before any analysis is performed, the dataset can be normalized to mitigate frame-to-frame variability in the dataset frame statistics. We allow numerous approaches for normalizing the dataset, including normalizing based on each frame's mean, median, or score. This normalization takes the dataset out of standard image units (A.U.). However, users may choose to rescale all normalized frames to an specific mean, median, or score. We find that this facilitates inter-dataset comparison, while also keeping the data in terms of image units.
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
@@ -25,9 +25,27 @@ Before any analysis is performed, the dataset can be normalized to mitigate fram
 | `"rescale_mean"` | `"normalization"` | `integer` | `**70**` | The mean that each frame will be rescaled to after normalization. |
 | `"rescale_std"` | `"normalization"` | `integer` | `**35**` | The standard deviation that each frame will be rescaled to after normalization. Only used with **score**. |
 
-## Signal Standardization
-
 ## Query Point Segmentation
+
+## Signal Standardization
+After an ORG signal has been extracted from each query point, the signal can be standardized based on a number of signal properties. The goal of this step is to relativize each ORG to some point in time, e.g. the beginning of the acquisition, or preceding stimulus delivery.
+
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"method"` | `"normalization"` | `"string"` | `(**mean_sub**, std, linear_std, linear_vast, relative_change, none)` | The method used to standardize each ORG signal. Early versions of our work used "std", which standardized the signal (subtracts the mean, divides by the standard deviation). Our current approach (mean_sub) merely subtracts the mean from each signal. The details of each are described [below](#standardization-methods). |
+
+### Standardization Methods
+#### Mean subtraction (`mean_sub`):
+Simply subtracts a mean from the signal. The mean is determined from the window of time defined by the user.
+#### Relative Change (`relative_change`):
+Similar to mean subtraction, but the results are put in terms of percent change from baseline.
+#### Standardization (`std`):
+Our original work in iORGs (Cooper et. al 2017/2020) used this option. This was simply defined by the subtraction of the mean and standard deviation of each ORG to the window of time defined by user (see `type` above). 
+#### Standardization to a linear fit (`linear_std`):
+In this standardization approach, low frequency change in the ORG signal is first removed using a linear fit before calculation of the mean and standard deviation. This is a more robust approach to standardization in the presence of a low frequency drift.
+#### Standardization using variable stability (VAST; `linear_vast`):
+Similar to the above, low frequency changes in ORGs are first removed using a linear fit, followed by autoscaling divided by the coefficient of variance instead of the standardization. VAST is described [here](https://www.sciencedirect.com/science/article/pii/S0003267003000941)
+
 
 ## Exclusion Criteria
 

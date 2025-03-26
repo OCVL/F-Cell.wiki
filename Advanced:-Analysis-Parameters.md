@@ -26,10 +26,15 @@ Before any analysis is performed, the dataset can be normalized to mitigate fram
 | `"rescale_std"` | `"normalization"` | `integer` | `**35**` | The standard deviation that each frame will be rescaled to after normalization. Only used with **score**. |
 
 ## Query Point Segmentation
-Following normalization, an ORG signal is extracted at each query point over time. How these signals are extracted is governed by this section.
+Following normalization, an ORG signal is extracted from the dataset at each query point over time. How these signals are extracted is governed by this section.
+
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"refine_to_ref"` | `"segmentation"` | `boolean` | `(**true**, false)` | |
+| `"shape"` | `"segmentation"` | `string` | `(**disk**, box)` | The shape of the segmentation region around a query point. Defaults to `disk`. |
+| `"radius"` | `"segmentation"` | `integer` or `string` | `**"auto"**` | The radius of the segmentation, in pixels. If set to `auto`, then F(Cell) automatically detects the radius size based on the nearest neighbor distance of all query points. |
+| `"summary"` | `"segmentation"` | `string` | `(**mean**, median)` | How to combine the pixels for each frame from a query point segmentation. Defaults to `mean`. |
+| `"refine_to_ref"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, F(Cell) refines each query point based on the reference (super average) image using a hill-climbing algorithm.  |
+| `"refine_to_vid"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, F(Cell) refines each query point to each dataset's average by cross correlating a 5x5 ROI around each query point to the corresponding location in the reference (super average) image. |
 
 ## Signal Standardization
 After an ORG signal has been extracted from each query point, the signal can be standardized based on a number of signal properties. The goal of this step is to relativize each ORG to some point in time, e.g. the beginning of the acquisition, or preceding stimulus delivery.

@@ -57,7 +57,7 @@ Our original work in iORGs (Cooper et. al 2017/2020) used this option. This was 
 #### Standardization to a linear fit (`linear_std`):
 In this standardization approach, low frequency change in the ORG signal is first removed using a linear fit before calculation of the mean and standard deviation. This is a more robust approach to standardization in the presence of a low frequency drift.
 #### Standardization using variable stability (VAST; `linear_vast`):
-Similar to the above, low frequency changes in ORGs are first removed using a linear fit, followed by autoscaling divided by the coefficient of variance instead of the standardization. VAST is described [here](https://www.sciencedirect.com/science/article/pii/S0003267003000941)
+Similar to the above, low frequency changes in ORGs are first removed using a linear fit, followed by autoscaling divided by the coefficient of variance instead of the standardization. VAST is described [here](https://www.sciencedirect.com/science/article/pii/S0003267003000941).
 
 
 ## Exclusion Criteria

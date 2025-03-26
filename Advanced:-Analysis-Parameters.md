@@ -10,8 +10,8 @@ There are numerous analysis parameters for F(Cell); broken into sections (JSON o
 | `"height"` | `"mask_roi"` | `integer` | `**-1**` | The height of the ROI crop. -1 specifies the remaining height of the image. |
 | `"output_folder"` | `"analysis_params"` | `"string"` | `(**Results**, any)` | The folder that all results of the pipeline are placed in. |
 | `"normalization"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object that describes the ORG normalization rules for analysis. See the [data normalization](#data-normalization) section below for detailed descriptions of accepted keys and values. |
-| `"standardization"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object covering how ORG signals are standardized before analysis. See the [signal standardization](#signal-standardization) section below for detailed descriptions of accepted keys and values. |
 | `"segmentation"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object the defines how query points are segmented for analysis. See the [query point segmentation](#query-point-segmentation) section below for detailed descriptions of accepted keys and values. |
+| `"standardization"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object covering how ORG signals are standardized before analysis. See the [signal standardization](#signal-standardization) section below for detailed descriptions of accepted keys and values. |
 | `"exclusion_criteria"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object that defines the exclusion rules for ORG signals. See the [exclusion criteria](#exclusion-criteria) section below for detailed descriptions of accepted keys and values. |
 | `"summary"` | `"analysis_params"` | `JSON Object` | `**null**` | A JSON object that defines how the ORG signals are summarized. See the [ORG summary](#org-summary) section below for detailed descriptions of accepted keys and values. |
 

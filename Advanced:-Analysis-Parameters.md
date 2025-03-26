@@ -37,7 +37,10 @@ After an ORG signal has been extracted from each query point, the signal can be 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"method"` | `"standardization"` | `"string"` | `(**mean_sub**, std, linear_std, linear_vast, relative_change, none)` | The method used to standardize each ORG signal. Early versions of our work used "std", which standardized the signal (subtracts the mean, divides by the standard deviation). Our current approach (mean_sub) merely subtracts the mean from each signal. The details of each are described [below](#standardization-methods). |
-| `"type"` | `"standardization"` | `"string"` | `(**stim-relative**, absolute)` | How the window of time used for standardization is determined. By default, we use stim-relative, which makes all values in the following sections measured relative to when the stimulus is delivered. |
+| `"type"` | `"standardization"` | `"string"` | `(**stim-relative**, absolute)` | How the window of time used for standardization is determined. By default, we use `stim-relative`, which makes all values in the following sections calculated relative to when the stimulus is delivered. Otherwise, `absolute` determines the standardization range from the beginning of the dataset. |
+| `"start"` | `"standardization"` | `float` | `**-1**` | The starting point of the standardization window.|
+| `"stop"` | `"standardization"` | `float` | `**0**` | The stopping point of the standardization window. Must be greater than the starting point. |
+| `"units"` | `"standardization"` | `"string"` | `(**time**, frames)` | What units the above start and stop values are in. Defaults to time in seconds. |
 
 ### Standardization Methods
 #### Mean subtraction (`mean_sub`):

@@ -9,4 +9,25 @@ This wiki in particular is designed to help with the creation of configuration f
 
 Currently, F(Cell) performs its analyses in the following stages:
 
-![FCell_FlowChart_v1](https://github.com/user-attachments/assets/2e58b13a-0132-4415-b514-01876277115c)
+
+
+```mermaid
+flowchart LR
+   %% subgraph top[" "]
+      %%  direction LR
+       %% A(Load Dataset)  --> B(Parse Tags/Metadata)
+        B(Parse Tags/Metadata)  --> C(Normalize Dataset)
+        C(Normalize Dataset)  --> D(Segment Query Points / Extract ORGs)
+   %% end
+        D(Segment Query Points / Extract ORG)  --> E(Standardize ORGs)
+%%top --> bottom
+    %%subgraph bottom[" "]
+     %%   direction LR
+        E(Standardize ORGs)  --> F(Summarize ORGs)
+        F(Summarize ORGs)  --> G(Extract Metrics)
+        G(Extract Metrics)  --> H(Display/Output Results)
+   %% end
+    classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
+    click B "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
+
+```

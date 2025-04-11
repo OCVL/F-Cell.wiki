@@ -60,6 +60,15 @@ In this standardization approach, low frequency change in the ORG signal is firs
 Similar to the above, low frequency changes in ORGs are first removed using a linear fit, followed by autoscaling divided by the coefficient of variance instead of the standardization. VAST is described [here](https://www.sciencedirect.com/science/article/pii/S0003267003000941).
 
 
-## Exclusion Criteria
+## Signal Exclusion
+In some cases, it is appropriate to exclude an ORG signal from further analysis; in most cases, ORG exclusion is automatic, and is governed by the rules described in detail [here](https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Exclusion-Rules). In addition to the built-in exclusion rules, 𝑓(Cell) also enables users to exclude ORGs that do not have some fraction of data within a "critical window", typically defined as the stimulus delivery frames. This is useful if you want to be sure that the ORG data was obtained from a properly stimulated portion of retina.
+
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"type"` | `"exclusion_criteria"` | `"string"` | `(**stim-relative**, absolute)` | How the critical window used for exclusion is determined. By default, we use `stim-relative`, which makes all values in the following sections calculated relative to when the stimulus is delivered. Otherwise, `absolute` determines the critical window range from the beginning of the dataset, in framestamps. |
+| `"start"` | `"exclusion_criteria"` | `float` | `**-1**` | The starting point of the critical window.|
+| `"stop"` | `"exclusion_criteria"` | `float` | `**0**` | The stopping point of the critical window. Must be greater than the starting point. |
+| `"units"` | `"exclusion_criteria"` | `"string"` | `(**time**, frames)` | What units the above start and stop values are in. Defaults to time in seconds. |
+| `"fraction"` | `"exclusion_criteria"` | `float` | `**0.3**` | The fraction of data that must be present in the critical window in order for the signal to be included in the analysis. |
 
 ## ORG Summary

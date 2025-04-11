@@ -1,7 +1,7 @@
 # Quick Start:
 
 ## The configuration file:
-At present, all user-facing functionality of F(Cell) depends on a json-based configuration file. The version that we cover here can be found in the config_files directory, or on Github [here](https://github.com/OCVL/F-Cell/blob/master/config_files/quick_start_template.json):
+At present, all user-facing functionality of 𝑓(Cell) depends on a json-based configuration file. The version that we cover here can be found in the config_files directory, or on Github [here](https://github.com/OCVL/F-Cell/blob/master/config_files/quick_start_template.json):
 
 The base format of the configuration json has the following structure:
 

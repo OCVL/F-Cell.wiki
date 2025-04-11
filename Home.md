@@ -21,6 +21,7 @@ flowchart LR
     EE([Flat Field]) --> FF([Gaussian Blur]) 
     FF([Gaussian Blur]) --> GG([Crop Video]) 
     GG([Crop Video]) --> HH([Intra-Video Torsion Removal])
+    HH([Intra-Video Torsion Removal]) --> II(Data Output and Sorting)
     end
 
     preanalysis --> analysis

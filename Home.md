@@ -18,9 +18,15 @@ flowchart TD
     D([Segment Query Points / Extract ORG])  --> E([Standardize ORGs])
     E([Standardize ORGs])  --> F([Summarize ORGs])
     F([Summarize ORGs])  --> G([Extract Metrics])
-    G([Extract Metrics])  --> H([Display/Output Results])
+    G([Extract Metrics])  --> H(Display/Output Results)
 
-    classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
+    
     click B "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
-
+    click C "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#data-normalization" "Normalize Data"
+    click D "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#query-point-segmentation" "Query Point Segmentation"
+    click E "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#signal-standardization" "Standardization"
+    click F "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary" "Summarization"
+    click G "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Metrics" "Metrics"
+    click H "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters" "Display Results"
+classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
 ```

@@ -1,5 +1,36 @@
 The pre-analysis pipeline is designed to co-register all of your prior, separately registered videos to a common reference, so that they can be easily analyzed in multiple dimensions. It also serves to automatically group videos based on their filename properties, for easier analysis and consideration of multiple groups. Below is an exhaustive list of the currently used configuration keys and values, where options for each are in parenthesis with the default in between dual asterisks, e.g: `your_cat: (**"is fluffy and nice"**, "is the devil incarnate")`: 
 
+While the flowchart on the main page is strictly speaking accurate, the vast majority of steps in the pre-analysis pipeline are optional, making the flow chart like the following:
+
+```mermaid
+flowchart TB
+    AA(Load Dataset) --> BB([Parse Tags/Metadata])
+
+    BB([Parse Tags/Metadata]) --> CC([Perform Custom Steps])
+
+    CC([Perform Custom Steps]) --> S@{shape: sm-circ}
+    BB([Parse Tags/Metadata]) --> S@{shape: sm-circ}
+    S@{shape: sm-circ} --> DD([Trim Video])
+
+    DD([Trim Video]) --> SS@{shape: sm-circ}
+    S@{shape: sm-circ} --> SS@{shape: sm-circ}
+    SS@{shape: sm-circ} --> EE([Flat Field])
+
+    EE([Flat Field]) --> SSS@{shape: sm-circ}
+    SS@{shape: sm-circ} --> SSS@{shape: sm-circ}
+    SSS@{shape: sm-circ} --> FF([Gaussian Blur]) 
+
+    FF([Gaussian Blur])  --> SSSS@{shape: sm-circ}
+    SSS@{shape: sm-circ} --> SSSS@{shape: sm-circ}
+    SSSS@{shape: sm-circ} --> GG([Crop Video]) 
+
+    GG([Crop Video])   --> SSSSS@{shape: sm-circ}
+    SSSS@{shape: sm-circ} --> SSSSS@{shape: sm-circ}
+    SSSSS@{shape: sm-circ} --> HH([Intra-Video Torsion Removal])
+
+    classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
+```
+
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"image_format"` | `"preanalysis"` | `"string"` | `parse-augmented string` | The filename format of the averaged image associated with a single acquisition. Uses [parse-based tag formatting](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) to extract file-specific metadata. |

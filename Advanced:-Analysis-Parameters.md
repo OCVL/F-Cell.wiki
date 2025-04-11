@@ -72,3 +72,11 @@ In some cases, it is appropriate to exclude an ORG signal from further analysis;
 | `"fraction"` | `"exclusion_criteria"` | `float` | `**0.3**` | The fraction of data that must be present in the critical window in order for the signal to be included in the analysis. |
 
 ## ORG Summary
+After an ORG signal has been extracted from each query point, the signal can be standardized based on a number of signal properties. The goal of this step is to relativize each ORG to some point in time, e.g. the beginning of the acquisition, or preceding stimulus delivery.
+
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"method"` | `"summary"` | `"string"` | `(**rms**, std, var, avg)` | The method used to summarize ORG signals. Early versions of our work used "std", which summarized multiple ORGs using standard deviation. Our current approach (rms) summarizes across ORG signals using RMS. This applies to summaries of all ORGs from a single dataset (e.g. the population of cells) or across all datasets for a single query location (e.g. from an individual cell). | 
+| `"window_size"` | `"summary"` | `integer` | `**1**` | The number of neighboring samples to include in the calculation of the method above. Can soften noise effects. |
+| `"control"` | `"summary"` | `"string"` | `(**none**, subtraction, division)` | What to do with detected control (non-stimulus) data relative to the stimulus data. If subtraction, then the averaged summarized control ORGs are subtracted from the summarized stimulus ORG data. If division, then the summarized stimulus ORG data is divided by the averaged summarized control ORGs. |
+| `"metrics"` | `"summary"` | `JSON Object` | `**null**` | A JSON Object that holds parameters governing how metrics are extracted from the summarized ORGs.|

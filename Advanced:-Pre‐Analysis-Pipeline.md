@@ -41,7 +41,7 @@ flowchart TB
 | `"image_format"` | `"preanalysis"` | `"string"` | `parse-augmented string` | The filename format of the averaged image associated with a single acquisition. Uses [parse-based tag formatting](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) to extract file-specific metadata. |
 | `"video_format"` | `"preanalysis"` | `"string"` | `parse-augmented string` | The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses [parse-based tag formatting](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) to extract file-specific metadata. |
 | `"mask_format"` | `"preanalysis"` | `"string"` | `parse-augmented string` | The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses [parse-based tag formatting](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) to extract file-specific metadata. |
-| `"recursive_search"` | `"preanalysis"` | `boolean` | `(true, **false**)` | If true, then F(Cell) will recursively search and include files that fit the format defined in `"image_format"`, `"video_format"`, and `"mask_format"` within the directories specified at launch. |
+| `"recursive_search"` | `"preanalysis"` | `boolean` | `(true, **false**)` | If true, then 𝑓(Cell) will recursively search and include files that fit the format defined in `"image_format"`, `"video_format"`, and `"mask_format"` within the directories specified at launch. |
 | `"metadata"` | `"preanalysis"` | `JSON Object` | `none` | A JSON object holding parameters for the metadata associated with the dataset. See the [metadata page](https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline:-Metadata) for more information.
 | `"pipeline_params"` | `"preanalysis"` | `JSON Object` | `none` | A JSON object holding parameters that govern how the datasets are run through the pre-analysis pipeline. See [parameters](#pipeline-parameters-and-descriptions). |
 
@@ -52,7 +52,7 @@ The pipeline has numerous parameters that govern how the data is processed. It i
 ### General Parameters
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"custom "` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object used to submit custom commands to F(Cell). If you are interested in adding a algorithm that is custom to YOUR lab, please either submit an issue to this repository, or email Rob Cooper directly, detailing your request. |
+| `"custom"` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object used to submit custom commands to 𝑓(Cell). If you are interested in adding a algorithm that is custom to YOUR lab, please either submit an issue to this repository, or email Rob Cooper directly, detailing your request. |
 | `"alignment_reference_modality"` | `"pipeline_params"` | `"string"` | `(**null**)` | The reference modality used for alignment of **all** modalities. If the **Modality** dataset tag is not defined in `video_format`, then this field is ignored. |
 | `"modalities"` | `"pipeline_params"` | `["string list"]` | `(**null**)` | A list of modality names to include in the pre-analysis pipeline. **Example:** `["Confocal", "Split-Detector", "Dark-Field"]`. If the **Modality** dataset tag is not defined in `video_format`, then this field is ignored.|
 | `"output_folder"` | `"pipeline_params"` | `"string"` | `(**Functional Pipeline**, any)` | The folder that all results of the pipeline are placed in. |
@@ -77,7 +77,7 @@ Like blurring, performing flat-fielding, especially before alignment, can be hel
 | `"flat_field"` | `"pipeline_params"` | `boolean` | `(true, **false**)` | This key controls whether or not to flat-field the video data before performing registration. |
 
 ### ROI Masking
-In some instances, the videos may have features that cause alignment errors, such as: edges of lesions, or video/image/edge artifacts. _F_(Cell) allows you to select an ROI that will be used only for alignment if you observe instability in the pipeline outputs.
+In some instances, the videos may have features that cause alignment errors, such as: edges of lesions, or video/image/edge artifacts. 𝑓(Cell) allows you to select an ROI that will be used only for alignment if you observe instability in the pipeline outputs.
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"mask_roi"` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object holding the row, column, width, and height of the ROI used for video registration. |

@@ -54,6 +54,12 @@ The pipeline has numerous parameters that govern how the data is processed. It i
 | `"output_folder"` | `"pipeline_params"` | `"string"` | `(**Functional Pipeline**, any)` | The folder that all results of the pipeline are placed in. |
 | `"group_by"` | `"pipeline_params"` | `"string"` | `(**null**)` | A string that defines data groups, in terms of dataset tags. These also correspond to the subfolders that are created within the output_folder. **Example 1:** `"({LocX},{LocY})"` (this would make subfolders corresponding to the X and Y locations embedded into dataset tags). **Example 2:** `"Modality"` (this would separate data into folders based on their modality). |
 
+### Trimming
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"start_idx"` | `"trim"` | `integer` | `(**0**)` | The starting frame number of the trim (inclusive). |
+| `"end_idx"` | `"trim"` | `integer` | `(**-1**)` | The last frame number of the trim (exclusive). |
+
 ### Blurring
 Occasionally, adding blur can help with robustness in datasets that consist of multi-modal photoreceptors or other complex structures that change from acquisition to acquisition.
 | Key | Parent Key | Type | Options | Description |

@@ -100,7 +100,7 @@ and tag string:
 
 `{IDnum}_OD_{VidNum}_{Modality}_{}_{QueryLoc:s?}coords.csv`
 
-F(Cell) would store the following tags for use in other analysis steps:
+𝑓(Cell) would store the following tags for use in other analysis steps:
 
 Query Locations 1:
 ```python

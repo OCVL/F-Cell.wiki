@@ -1,4 +1,4 @@
-There are numerous analysis parameters for F(Cell); broken into sections (JSON objects) based on their function. The list of keys for this section are as follows:
+There are numerous analysis parameters for 𝑓(Cell); broken into sections (JSON objects) based on their function. The list of keys for this section are as follows:
 | Key | Parent Key | Type | Values| Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"modalities"` | `"analysis_params"` | `["string list"]` | `**null**` | A list of modalities that will be analyzed. These are parsed from the filename or metadata. If null, all detected modalities will be analyzed. |
@@ -21,7 +21,7 @@ Before any analysis is performed, the dataset can be normalized to mitigate fram
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"method"` | `"normalization"` | `"string"` | `(**score**, mean, median, none)` | The method used for normalization. Each frame in a dataset will be divided (or, for score, standardized) by this value. |
-| `"rescaled"` | `"normalization"` | `boolean` | `(**true**, false)` | After normalization, F(Cell) can rescale each frame to the dataset-wide method, or to specified values. |
+| `"rescaled"` | `"normalization"` | `boolean` | `(**true**, false)` | After normalization, 𝑓(Cell) can rescale each frame to the dataset-wide method, or to specified values. |
 | `"rescale_mean"` | `"normalization"` | `integer` | `**70**` | The mean that each frame will be rescaled to after normalization. |
 | `"rescale_std"` | `"normalization"` | `integer` | `**35**` | The standard deviation that each frame will be rescaled to after normalization. Only used with **score**. |
 
@@ -31,10 +31,10 @@ Following normalization, an ORG signal is extracted from the dataset at each que
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"shape"` | `"segmentation"` | `string` | `(**disk**, box)` | The shape of the segmentation region around a query point. Defaults to `disk`. |
-| `"radius"` | `"segmentation"` | `integer` or `string` | `**"auto"**` | The radius of the segmentation, in pixels. If set to `auto`, then F(Cell) automatically detects the radius size based on the nearest neighbor distance of all query points. |
+| `"radius"` | `"segmentation"` | `integer` or `string` | `**"auto"**` | The radius of the segmentation, in pixels. If set to `auto`, then 𝑓(Cell) automatically detects the radius size based on the nearest neighbor distance of all query points. |
 | `"summary"` | `"segmentation"` | `string` | `(**mean**, median)` | How to combine the pixels for each frame from a query point segmentation. Defaults to `mean`. |
-| `"refine_to_ref"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, F(Cell) refines each query point based on the reference (super average) image using a hill-climbing algorithm.  |
-| `"refine_to_vid"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, F(Cell) refines each query point to each dataset's average by cross correlating a 5x5 ROI around each query point to the corresponding location in the reference (super average) image. |
+| `"refine_to_ref"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, 𝑓(Cell) refines each query point based on the reference (super average) image using a hill-climbing algorithm.  |
+| `"refine_to_vid"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, 𝑓(Cell) refines each query point to each dataset's average by cross correlating a 5x5 ROI around each query point to the corresponding location in the reference (super average) image. |
 
 ## Signal Standardization
 After an ORG signal has been extracted from each query point, the signal can be standardized based on a number of signal properties. The goal of this step is to relativize each ORG to some point in time, e.g. the beginning of the acquisition, or preceding stimulus delivery.

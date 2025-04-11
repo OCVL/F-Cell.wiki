@@ -10,8 +10,23 @@ This wiki in particular is designed to help with the creation of configuration f
 Currently, F(Cell) performs its analyses in the following stages:
 
 ```mermaid
-flowchart TD
+flowchart LR
 
+    subgraph preanalysis["Pre-Analysis Pipeline"]
+        direction TB
+    AA(Load Dataset) --> BB([Parse Tags/Metadata])
+    BB([Parse Tags/Metadata]) --> CC([Perform Custom Steps]) 
+    CC([Perform Custom Steps]) --> DD([Trim Video]) 
+    DD([Trim Video]) --> EE([Flat Field]) 
+    EE([Flat Field]) --> FF([Gaussian Blur]) 
+    FF([Gaussian Blur]) --> GG([Crop Video]) 
+    GG([Crop Video]) --> HH([Intra-Video Torsion Removal])
+    end
+
+    preanalysis --> analysis
+
+    subgraph analysis["Analysis"]
+        direction TB
     A(Load Dataset) --> B([Parse Tags/Metadata])
     B([Parse Tags/Metadata])  --> C([Normalize Dataset])
     C([Normalize Dataset])  --> D([Segment Query Points / Extract ORGs])
@@ -19,7 +34,7 @@ flowchart TD
     E([Standardize ORGs])  --> F([Summarize ORGs])
     F([Summarize ORGs])  --> G([Extract Metrics])
     G([Extract Metrics])  --> H(Display/Output Results)
-
+    end
     
     click B "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
     click C "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#data-normalization" "Normalize Data"

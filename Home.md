@@ -1,4 +1,4 @@
-# Welcome to the F(Cell) wiki!
+# Welcome to the 𝑓(Cell) wiki!
 
 ### Introduction:
 This software will always be open source, and available to any researcher using it for non-profit work. For the moment, the software is designed around intensity-based optoretinography, or iORG processing. That means that it is capable of processing/analyzing data from any en-face device that produces videos, such as scanning laser ophthalmoscopes or line-scan ophthalmoscopes, and their adaptive optics variants (e.g. AO-SLO/AO-LSO/AO-FiO).
@@ -7,7 +7,7 @@ This wiki in particular is designed to help with the creation of configuration f
 
 ### General Flow Diagram:
 
-Currently, F(Cell) performs its analyses in the following stages:
+Currently, 𝑓(Cell) performs its analyses in the following stages:
 
 ```mermaid
 flowchart LR

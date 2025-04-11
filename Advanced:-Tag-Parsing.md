@@ -83,3 +83,36 @@ IDNum = "hellothere"
 VidNum = "1861"
 Modality = "confocal"
 ```
+
+### Example 4: Optional fields
+
+In some cases, for example in query location files, files may take on a form that sometimes includes modifiers and other times does not. Optional fields automatically strip out common "separator" characters, (e.g. `-`, `_`, ` `, etc.) Optional fields are delineated in a tag string as follows:
+
+`{Fieldname:s?}`
+
+So for query location files: 
+
+Query Locations 1: `hellothere_OD_1861_split_det_vanilla_coords.csv`
+Query Locations 2: `hellothere_OD_1861_split_det_vanilla_subset_coords.csv`
+
+and tag string:
+
+`{IDnum}_OD_{VidNum}_{Modality}_{}_{QueryLoc:s?}coords.csv`
+
+F(Cell) would store the following tags for use in other analysis steps:
+
+Query Locations 1:
+```python
+IDNum = "hellothere"
+VidNum = "1861"
+Modality = "split_det"
+QueryLoc = ""
+```
+
+Query Locations 2:
+```python
+IDNum = "hellothere"
+VidNum = "1861"
+Modality = "split_det"
+QueryLoc = "subset"
+```

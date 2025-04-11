@@ -28,6 +28,10 @@ flowchart TB
     SSSS@{shape: sm-circ} -.->|Skip| SSSSS@{shape: sm-circ}
     SSSSS@{shape: sm-circ} --> HH([Intra-Video Torsion Removal])
 
+    HH([Intra-Video Torsion Removal])   --> SSSSSS@{shape: sm-circ}
+    SSSSS@{shape: sm-circ} -.->|Skip| SSSSSS@{shape: sm-circ}
+    SSSSSS@{shape: sm-circ} --> II(Data Output and Sorting)
+
     classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
 ```
 

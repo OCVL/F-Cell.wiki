@@ -1,5 +1,28 @@
 The analysis portion of **F(Cell)** assumes that the data being supplied is co-registered. That is, that all datasets are in the same coordinate space such that a coordinates in one video correspond to the same location in the other. This is **essential** for this analysis process to work correctly. At the moment, **F(Cell)** is designed around only en-face imaging devices, and so all analysis approaches are intensity-based. This is likely to change in the future, as our group collaborates and uses our own phase-based methods for analysis- so for those of you looking to analyze phase-based optoretinograms, stay tuned...
 
+## Analysis Flowchart
+```mermaid
+flowchart TD
+
+    A(Load Dataset) --> B([Parse Tags/Metadata])
+    B([Parse Tags/Metadata])  --> C([Normalize Dataset])
+    C([Normalize Dataset])  --> D([Segment Query Points / Extract ORGs])
+    D([Segment Query Points / Extract ORG])  --> E([Standardize ORGs])
+    E([Standardize ORGs])  --> F([Summarize ORGs])
+    F([Summarize ORGs])  --> G([Extract Metrics])
+    G([Extract Metrics])  --> H(Display/Output Results)
+
+    
+    click B "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
+    click C "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#data-normalization" "Normalize Data"
+    click D "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#query-point-segmentation" "Query Point Segmentation"
+    click E "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#signal-standardization" "Standardization"
+    click F "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary" "Summarization"
+    click G "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Metrics" "Metrics"
+    click H "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters" "Display Results"
+classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
+```
+
 The base keys/values of the analysis JSON object follows a similar form as the [pre-analysis pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Pre-Analysis-Pipeline):
 
 | Key | Parent Key | Type | Options | Description |

@@ -9,28 +9,29 @@ flowchart TB
     BB([Parse Tags/Metadata]) --> CC([Perform Custom Steps])
 
     CC([Perform Custom Steps]) --> S@{shape: sm-circ}
-    BB([Parse Tags/Metadata]) --> S@{shape: sm-circ}
+    BB([Parse Tags/Metadata]) -.->|Skip| S@{shape: sm-circ}
     S@{shape: sm-circ} --> DD([Trim Video])
 
     DD([Trim Video]) --> SS@{shape: sm-circ}
-    S@{shape: sm-circ} --> SS@{shape: sm-circ}
+    S@{shape: sm-circ} -.->|Skip| SS@{shape: sm-circ}
     SS@{shape: sm-circ} --> EE([Flat Field])
 
     EE([Flat Field]) --> SSS@{shape: sm-circ}
-    SS@{shape: sm-circ} --> SSS@{shape: sm-circ}
+    SS@{shape: sm-circ} -.->|Skip| SSS@{shape: sm-circ}
     SSS@{shape: sm-circ} --> FF([Gaussian Blur]) 
 
     FF([Gaussian Blur])  --> SSSS@{shape: sm-circ}
-    SSS@{shape: sm-circ} --> SSSS@{shape: sm-circ}
+    SSS@{shape: sm-circ} -.->|Skip| SSSS@{shape: sm-circ}
     SSSS@{shape: sm-circ} --> GG([Crop Video]) 
 
     GG([Crop Video])   --> SSSSS@{shape: sm-circ}
-    SSSS@{shape: sm-circ} --> SSSSS@{shape: sm-circ}
+    SSSS@{shape: sm-circ} -.->|Skip| SSSSS@{shape: sm-circ}
     SSSSS@{shape: sm-circ} --> HH([Intra-Video Torsion Removal])
 
     classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
 ```
 
+## Base Key / Value pairs:
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"image_format"` | `"preanalysis"` | `"string"` | `parse-augmented string` | The filename format of the averaged image associated with a single acquisition. Uses [parse-based tag formatting](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) to extract file-specific metadata. |
@@ -41,24 +42,46 @@ flowchart TB
 | `"pipeline_params"` | `"preanalysis"` | `JSON Object` | `none` | A JSON object holding parameters that govern how the datasets are run through the pre-analysis pipeline. See [parameters](#pipeline-parameters-and-descriptions). |
 
 
-### Pipeline parameters and descriptions:
-The pipeline has numerous parameters that govern how the data is processed. It is important to note that all parameters that act on the video data do so **only** for the pipeline. That is, any blur, ROI cropping, etc., is only used for the purposes of alignment.
+## Pipeline Parameters and Descriptions:
+The pipeline has numerous parameters that govern how the data is processed. It is important to note that all parameters that act on the video data do so **only** for purposes of the pipeline. **That is, any blur, ROI cropping, etc., is only used for the purposes of alignment.**
 
+### General Parameters
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"gaus_blur"` | `"pipeline_params"` | `float` | `0.0` | The amount of Gaussian blur to apply to each frame of a video and to each average image before alignment. Adding blur can help with robustness in datasets that consist of multi-modal photoreceptors or other complex structures that change from acquisition to acquisition. |
-| `"flat_field"` | `"pipeline_params"` | `boolean` | `(true, **false**)` | This key controls whether or not to flat-field the video data before performing registration. Can help with instances where the images were obtained slightly out of plane. |
+| `"custom "` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object used to submit custom commands to F(Cell). If you are interested in adding a algorithm that is custom to YOUR lab, please either submit an issue to this repository, or email Rob Cooper directly, detailing your request. |
+| `"alignment_reference_modality"` | `"pipeline_params"` | `"string"` | `(**null**)` | The reference modality used for alignment of **all** modalities. If the **Modality** dataset tag is not defined in `video_format`, then this field is ignored. |
+| `"modalities"` | `"pipeline_params"` | `["string list"]` | `(**null**)` | A list of modality names to include in the pre-analysis pipeline. **Example:** `["Confocal", "Split-Detector", "Dark-Field"]`. If the **Modality** dataset tag is not defined in `video_format`, then this field is ignored.|
+| `"output_folder"` | `"pipeline_params"` | `"string"` | `(**Functional Pipeline**, any)` | The folder that all results of the pipeline are placed in. |
+| `"group_by"` | `"pipeline_params"` | `"string"` | `(**null**)` | A string that defines data groups, in terms of dataset tags. These also correspond to the subfolders that are created within the output_folder. **Example 1:** `"({LocX},{LocY})"` (this would make subfolders corresponding to the X and Y locations embedded into dataset tags). **Example 2:** `"Modality"` (this would separate data into folders based on their modality). |
+
+### Blurring
+Occasionally, adding blur can help with robustness in datasets that consist of multi-modal photoreceptors or other complex structures that change from acquisition to acquisition.
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"gaus_blur"` | `"pipeline_params"` | `float` | `0.0` | The amount of Gaussian blur in sigmas to apply to each frame of a video and to each average image before alignment.  |
+
+### Flat fielding
+Like blurring, performing flat-fielding, especially before alignment, can be helpful in some datasets, especially ones that were obtained with a subject out-of-plane. This is typically observed as a "flashlighting" effect that is deleterious to most registration approaches.
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"flat_field"` | `"pipeline_params"` | `boolean` | `(true, **false**)` | This key controls whether or not to flat-field the video data before performing registration. |
+
+### ROI Masking
+In some instances, the videos may have features that cause alignment errors, such as: edges of lesions, or video/image/edge artifacts. _F_(Cell) allows you to select an ROI that will be used only for alignment if you observe instability in the pipeline outputs.
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
 | `"mask_roi"` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object holding the row, column, width, and height of the ROI used for video registration. |
 | `"r"` | `"mask_roi"` | `integer` | `(**0**)` | The starting row of the ROI crop. |
 | `"c"` | `"mask_roi"` | `integer` | `(**0**)` | The starting column of the ROI crop. |
 | `"width"` | `"mask_roi"` | `integer` | `(**-1**)` | The width of the ROI crop. -1 specifies the remaining width of the image. |
 | `"height"` | `"mask_roi"` | `integer` | `(**-1**)` | The height of the ROI crop. -1 specifies the remaining height of the image. |
-| `"alignment_reference_modality"` | `"pipeline_params"` | `"string"` | `(**null**)` | The reference modality used for alignment of **all** modalities. If the **Modality** dataset tag is not defined in `video_format`, then this field is ignored. |
-| `"modalities"` | `"pipeline_params"` | `["string list"]` | `(**null**)` | A list of modality names to include in the pre-analysis pipeline. **Example:** `["Confocal", "Split-Detector", "Dark-Field"]`. If the **Modality** dataset tag is not defined in `video_format`, then this field is ignored.|
-| `"output_folder"` | `"pipeline_params"` | `"string"` | `(**Functional Pipeline**, any)` | The folder that all results of the pipeline are placed in. |
-| `"group_by"` | `"pipeline_params"` | `"string"` | `(**null**)` | A string that defines data groups, in terms of dataset tags. These also correspond to the subfolders that are created within the output_folder. **Example 1:** `"({LocX},{LocY})"` (this would make subfolders corresponding to the X and Y locations embedded into dataset tags). **Example 2:** `"Modality"` (this would separate data into folders based on their modality). |
+
+### Torsion Correction
+Especially in ORG data collection, the eye/participant may flinch in response to stimulus delivery. In some individuals, this manifests as a torsion (rotation) in the images. _F_(Cell) is able to correct this torsion both within and between videos during the pipeline step.
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
 | `"correct_torsion"` | `"pipeline_params"` | `boolean` | `(**true**, false)` | Determines if F(Cell) attempts to correct any residual torsion in the video data before co-registering it to other videos. |
 | `"intra_stack_xform"` | `"pipeline_params"` | `"string"` | `(**affine**, rigid)` | The transform used to correct torsion **within** a video. |
 | `"inter_stack_xform"` | `"pipeline_params"` | `"string"` | `(**affine**, rigid)` | The transform used to align **between** videos. |
-| `"custom "` | `"pipeline_params"` | `JSON Object` | `none` | A JSON object used to submit custom commands to F(Cell). If you are interested in adding a algorithm that is custom to YOUR lab, please either submit an issue to this repository, or email Rob Cooper directly, detailing your request. |
+
 

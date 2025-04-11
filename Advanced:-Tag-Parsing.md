@@ -93,6 +93,7 @@ In some cases, for example in query location files, files may take on a form tha
 So for query location files: 
 
 Query Locations 1: `hellothere_OD_1861_split_det_vanilla_coords.csv`
+
 Query Locations 2: `hellothere_OD_1861_split_det_vanilla_subset_coords.csv`
 
 and tag string:

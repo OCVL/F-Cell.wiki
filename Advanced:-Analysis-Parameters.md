@@ -41,7 +41,7 @@ After an ORG signal has been extracted from each query point, the signal can be 
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"method"` | `"standardization"` | `"string"` | `(**mean_sub**, std, linear_std, linear_vast, relative_change, none)` | The method used to standardize each ORG signal. Early versions of our work used "std", which standardized the signal (subtracts the mean, divides by the standard deviation). Our current approach (mean_sub) merely subtracts the mean from each signal. The details of each are described [below](#standardization-methods). |
+| `"method"` | `"standardization"` | `"string"` | `(**mean_sub**, stddev, linear_stddev, linear_vast, relative_change, none)` | The method used to standardize each ORG signal. Early versions of our work used "std", which standardized the signal (subtracts the mean, divides by the standard deviation). Our current approach (mean_sub) merely subtracts the mean from each signal. The details of each are described [below](#standardization-methods). |
 | `"type"` | `"standardization"` | `"string"` | `(**stim-relative**, absolute)` | How the window of time used for standardization is determined. By default, we use `stim-relative`, which makes all values in the following sections calculated relative to when the stimulus is delivered. Otherwise, `absolute` determines the standardization range from the beginning of the dataset. |
 | `"start"` | `"standardization"` | `float` | `**-1**` | The starting point of the standardization window.|
 | `"stop"` | `"standardization"` | `float` | `**0**` | The stopping point of the standardization window. Must be greater than the starting point. |
@@ -52,9 +52,9 @@ After an ORG signal has been extracted from each query point, the signal can be 
 Simply subtracts a mean from the signal. The mean is determined from the window of time defined by the user.
 #### Relative Change (`relative_change`):
 Similar to mean subtraction, but the results are put in terms of percent change from baseline.
-#### Standardization (`std`):
+#### Standardization (`stddev`):
 Our original work in iORGs (Cooper et. al 2017/2020) used this option. This was simply defined by the subtraction of the mean and standard deviation of each ORG to the window of time defined by user (see `type` above). 
-#### Standardization to a linear fit (`linear_std`):
+#### Standardization to a linear fit (`linear_stddev`):
 In this standardization approach, low frequency change in the ORG signal is first removed using a linear fit before calculation of the mean and standard deviation. This is a more robust approach to standardization in the presence of a low frequency drift.
 #### Standardization using variable stability (VAST; `linear_vast`):
 Similar to the above, low frequency changes in ORGs are first removed using a linear fit, followed by autoscaling divided by the coefficient of variance instead of the standardization. VAST is described [here](https://www.sciencedirect.com/science/article/pii/S0003267003000941).
@@ -76,7 +76,7 @@ After an ORG signal has been extracted from each query point, the signal can be 
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"method"` | `"summary"` | `"string"` | `(**rms**, std, var, avg)` | The method used to summarize ORG signals. Early versions of our work used "std", which summarized multiple ORGs using standard deviation. Our current approach (rms) summarizes across ORG signals using RMS. This applies to summaries of all ORGs from a single dataset (e.g. the population of cells) or across all datasets for a single query location (e.g. from an individual cell). | 
+| `"method"` | `"summary"` | `"string"` | `(**rms**, stddev, variance, avg)` | The method used to summarize ORG signals. Early versions of our work used "std", which summarized multiple ORGs using standard deviation. Our current approach (rms) summarizes across ORG signals using RMS. This applies to summaries of all ORGs from a single dataset (e.g. the population of cells) or across all datasets for a single query location (e.g. from an individual cell). | 
 | `"window_size"` | `"summary"` | `integer` | `**1**` | The number of neighboring samples to include in the calculation of the method above. Can soften noise effects. |
 | `"control"` | `"summary"` | `"string"` | `(**none**, subtraction, division)` | What to do with detected control (non-stimulus) data relative to the stimulus data. If subtraction, then the averaged summarized control ORGs are subtracted from the summarized stimulus ORG data. If division, then the summarized stimulus ORG data is divided by the averaged summarized control ORGs. |
 | `"metrics"` | `"summary"` | `JSON Object` | `**null**` | A JSON Object that holds parameters governing how metrics are extracted from the summarized ORGs.|

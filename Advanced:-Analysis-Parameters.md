@@ -30,9 +30,10 @@ Following normalization, an ORG signal is extracted from the dataset at each que
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"shape"` | `"segmentation"` | `string` | `(**disk**, box)` | The shape of the segmentation region around a query point. Defaults to `disk`. |
-| `"radius"` | `"segmentation"` | `integer` or `string` | `**"auto"**` | The radius of the segmentation, in pixels. If set to `auto`, then 𝑓(Cell) automatically detects the radius size based on the nearest neighbor distance of all query points. |
+| `"shape"` | `"segmentation"` | `string` | `(**disk**, box)` | The shape of the segmentation region around a query point. Defaults to `disk` |
+| `"radius"` | `"segmentation"` | `integer` or `string` | `**"auto"**` | The radius of the segmentation, in pixels. If set to `auto`, then 𝑓(Cell) automatically detects the radius size based on the nearest neighbor distance of each set of query points. |
 | `"summary"` | `"segmentation"` | `string` | `(**mean**, median)` | How to combine the pixels for each frame from a query point segmentation. Defaults to `mean`. |
+| `"pixelwise"` | `"segmentation"` | `boolean` | `(true, **false**)` | Whether or not to determine the pixelwise iORG. **Note:** This approach is memory and CPU intensive. More than 16GB of memory is recommended.  |
 | `"refine_to_ref"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, 𝑓(Cell) refines each query point based on the reference (super average) image using a hill-climbing algorithm.  |
 | `"refine_to_vid"` | `"segmentation"` | `boolean` | `(true, **false**)` | If true, 𝑓(Cell) refines each query point to each dataset's average by cross correlating a 5x5 ROI around each query point to the corresponding location in the reference (super average) image. |
 
@@ -79,4 +80,4 @@ After an ORG signal has been extracted from each query point, the signal can be 
 | `"method"` | `"summary"` | `"string"` | `(**rms**, stddev, variance, avg)` | The method used to summarize ORG signals. Early versions of our work used "std", which summarized multiple ORGs using standard deviation. Our current approach (rms) summarizes across ORG signals using RMS. This applies to summaries of all ORGs from a single dataset (e.g. the population of cells) or across all datasets for a single query location (e.g. from an individual cell). | 
 | `"window_size"` | `"summary"` | `integer` | `**1**` | The number of neighboring samples to include in the calculation of the method above. Can soften noise effects. |
 | `"control"` | `"summary"` | `"string"` | `(**none**, subtraction, division)` | What to do with detected control (non-stimulus) data relative to the stimulus data. If subtraction, then the averaged summarized control ORGs are subtracted from the summarized stimulus ORG data. If division, then the summarized stimulus ORG data is divided by the averaged summarized control ORGs. |
-| `"metrics"` | `"summary"` | `JSON Object` | `**null**` | A JSON Object that holds parameters governing how metrics are extracted from the summarized ORGs.|
+| `"metrics"` | `"summary"` | `JSON Object` | `**null**` | A JSON Object that holds parameters governing how metrics are extracted from the summarized ORGs. The metrics currently integrated within 𝑓(Cell) are described [here](https://github.com/OCVL/F-Cell/wiki/Advanced:-Summary-Metrics). |

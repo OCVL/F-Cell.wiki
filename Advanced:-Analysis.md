@@ -20,7 +20,7 @@ flowchart TD
     click F "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary" "Summarization"
     click G "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Metrics" "Metrics"
     click H "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters" "Display Results"
-classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:4px
+
 ```
 
 The base keys/values of the analysis JSON object follows a similar form as the [pre-analysis pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Pre-Analysis-Pipeline):

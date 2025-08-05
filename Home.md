@@ -52,7 +52,5 @@ flowchart LR
     click F "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary" "Summarization"
     click G "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Metrics" "Metrics"
     click H "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters" "Display Results"
-    style preanalysis fill:#203040, stroke:#FFFFFF, stroke-width:2px
-    style analysis fill:#203040, stroke:#FFFFFF, stroke-width:2px
-classDef default fill:#000F1E, stroke:#FFFFFF, stroke-width:2px
+
 ```

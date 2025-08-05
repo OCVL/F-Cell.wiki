@@ -35,11 +35,11 @@ Where integration is perform via the [trapezoid method](https://docs.scipy.org/d
 **Log Amplitude is defined simply as: $\log{A}$**
 
 
-**Implicit time ($T_{A}$) is defined as the timestamp at which $I_{post}$ reaches 99% of $A$.**
+**Implicit time ($T_{A}$) is defined as the timestamp at which $I_{post}$ reaches 99% of $A$.**\
 Note: This value is determined precisely via interpolation of the two neighboring points.
 
 
-**Implicit time ($T_{A}$) is defined as the timestamp at which $I_{post}$ reaches 50% of $A$.**
+**Half-Amplitude Implicit time ($T_{\frac{A}{2}}$) is defined as the timestamp at which $I_{post}$ reaches 50% of $A$.**\
 Note: This value is determined precisely via interpolation of thetwo neighboring points.
 
 ### Example of Metric extraction

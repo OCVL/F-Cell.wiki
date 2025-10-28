@@ -7,7 +7,7 @@ This wiki in particular is designed to help with the creation of configuration f
 
 ### General Flow Diagram:
 
-Currently, 𝑓(Cell) performs its analyses in the following stages:
+Currently, 𝑓(Cell) performs its analyses in the following stages, where optional stages are indicated by dashed lines.
 
 ```mermaid
 flowchart LR
@@ -45,6 +45,9 @@ flowchart LR
     click GG "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#roi-masking" "Crop Video"
     click HH "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#torsion-correction" "Intra-Video Torsion Removal"
 
+    classDef optional stroke-dasharray:4 5;
+    class CC,DD,EE,FF,GG optional;
+
     click B "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
     click C "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#data-normalization" "Normalize Data"
     click D "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#query-point-segmentation" "Query Point Segmentation"
@@ -52,5 +55,7 @@ flowchart LR
     click F "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary" "Summarization"
     click G "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Metrics" "Metrics"
     click H "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters" "Display Results"
+
+    class C,G,H optional;
 
 ```

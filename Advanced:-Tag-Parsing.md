@@ -1,4 +1,8 @@
-This page details the filename parsing language that we use in 𝑓(Cell). This allows the program to easily handle filename structures from different devices and groups, by extracting "tags" from the filename that have meaning in the context of data analysis. If these tags are not present in the filename, they can be extracted from the metadata file/database as well. For information on how metadata works in 𝑓(Cell), see the [metadata](https://github.com/OCVL/F-Cell/wiki/Advanced:-Metadata) page.
+This page details the filename parsing language that we use in 𝑓(Cell), which is based on a library also created by the OCVL, [file-tag-parser](https://github.com/OCVL/file-tag-parser), which is also available on PyPi for integration into your own work.
+
+This allows the program to easily handle filename structures from different devices and groups, by extracting "tags" from the filename that have meaning in the context of data analysis. If these tags are not present in the filename, they can be extracted from the metadata file/database as well. For information on how metadata works in 𝑓(Cell), see the [metadata](https://github.com/OCVL/F-Cell/wiki/Advanced:-Metadata) page.
+
+### The below is essentially a copy of the file-tag-parser README; for the most up-to-date information on how to use file-tag-parser, please see that [repository](https://github.com/OCVL/file-tag-parser) or [PyPi page](https://pypi.org/project/file-tag-parser/).
 
 ## Filename strings and tags
 Filename tags are highly useful for grouping datasets for processing and analysis. Each of the tags below will be extracted from the filename if it is contained within braces. 

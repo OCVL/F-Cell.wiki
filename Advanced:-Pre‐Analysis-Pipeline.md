@@ -1,37 +1,20 @@
 The pre-analysis pipeline is designed to co-register all of your prior, separately registered videos to a common reference, so that they can be easily analyzed in multiple dimensions. It also serves to automatically group videos based on their filename properties, for easier analysis and consideration of multiple groups. Below is an exhaustive list of the currently used configuration keys and values, where options for each are in parenthesis with the default in between dual asterisks, e.g: `your_cat: (**"is fluffy and nice"**, "is the devil incarnate")`: 
 
-While the flowchart on the main page is strictly speaking accurate, the vast majority of steps in the pre-analysis pipeline are optional, making the flow chart like the following:
+While the flowchart on the main page is strictly speaking accurate, the vast majority of steps in the pre-analysis pipeline are optional, making the flow chart like the following, where optional steps are indicated by dashed lines:
 
 ```mermaid
 flowchart TB
+
     AA(Load Dataset) --> BB([Parse Tags/Metadata])
-
-    BB([Parse Tags/Metadata]) --> CC([Perform Custom Steps])
-
-    CC([Perform Custom Steps]) --> S@{shape: sm-circ}
-    BB([Parse Tags/Metadata]) -.->|Skip| S@{shape: sm-circ}
-    S@{shape: sm-circ} --> DD([Trim Video])
-
-    DD([Trim Video]) --> SS@{shape: sm-circ}
-    S@{shape: sm-circ} -.->|Skip| SS@{shape: sm-circ}
-    SS@{shape: sm-circ} --> EE([Flat Field])
-
-    EE([Flat Field]) --> SSS@{shape: sm-circ}
-    SS@{shape: sm-circ} -.->|Skip| SSS@{shape: sm-circ}
-    SSS@{shape: sm-circ} --> FF([Gaussian Blur]) 
-
-    FF([Gaussian Blur])  --> SSSS@{shape: sm-circ}
-    SSS@{shape: sm-circ} -.->|Skip| SSSS@{shape: sm-circ}
-    SSSS@{shape: sm-circ} --> GG([Crop Video]) 
-
-    GG([Crop Video])   --> SSSSS@{shape: sm-circ}
-    SSSS@{shape: sm-circ} -.->|Skip| SSSSS@{shape: sm-circ}
-    SSSSS@{shape: sm-circ} --> HH([Intra-Video Torsion Removal])
-
-    HH([Intra-Video Torsion Removal])   --> SSSSSS@{shape: sm-circ}
-    SSSSS@{shape: sm-circ} -.->|Skip| SSSSSS@{shape: sm-circ}
-    SSSSSS@{shape: sm-circ} --> II(Data Output and Sorting)
-
+    BB([Parse Tags/Metadata]) --> CC([Perform Custom Steps]) 
+    CC([Perform Custom Steps]) --> DD([Trim Video]) 
+    DD([Trim Video]) --> EE([Flat Field]) 
+    EE([Flat Field]) --> FF([Gaussian Blur]) 
+    FF([Gaussian Blur]) --> GG([Crop Video]) 
+    GG([Crop Video]) --> HH([Intra-Video Torsion Removal])
+    HH([Intra-Video Torsion Removal]) --> II(Data Output and Sorting)
+    
+   
     click BB "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
     click CC "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#general-parameters" "Custom Steps"
     click DD "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#trimming" "Trim Video"
@@ -39,6 +22,9 @@ flowchart TB
     click FF "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#blurring" "Blurring"
     click GG "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#roi-masking" "Crop Video"
     click HH "https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre%E2%80%90Analysis-Pipeline#torsion-correction" "Intra-Video Torsion Removal"
+
+    classDef optional stroke-dasharray:4 5;
+    class CC,DD,EE,FF,GG optional;
 
 ```
 

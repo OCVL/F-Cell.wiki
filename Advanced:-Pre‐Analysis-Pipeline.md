@@ -1,6 +1,6 @@
 The pre-analysis pipeline is designed to co-register all of your prior, separately registered videos to a common reference, so that they can be easily analyzed in multiple dimensions. It also serves to automatically group videos based on their filename properties, for easier analysis and consideration of multiple groups. Below is an exhaustive list of the currently used configuration keys and values, where options for each are in parenthesis with the default in between dual asterisks, e.g: `your_cat: (**"is fluffy and nice"**, "is the devil incarnate")`: 
 
-While the flowchart on the main page is strictly speaking accurate, the vast majority of steps in the pre-analysis pipeline are optional, making the flow chart like the following, where optional steps are indicated by dashed lines:
+The vast majority of steps in the pre-analysis pipeline are optional, resulting in a flow chart as follows, where optional steps are indicated by dashed lines:
 
 ```mermaid
 flowchart TB

@@ -1,18 +1,24 @@
-The analysis portion of **𝑓(Cell)** assumes that the data being supplied is co-registered. That is, that all datasets are in the same coordinate space such that a coordinates in one video correspond to the same location in the other. This is **essential** for this analysis process to work correctly. At the moment, **𝑓(Cell)** is designed around only en-face imaging devices, and so all analysis approaches are intensity-based. This is likely to change in the future, as our group collaborates and uses our own phase-based methods for analysis- so for those of you looking to analyze phase-based optoretinograms, stay tuned...
+Analysis in **𝑓(Cell)** assumes that the data being supplied is co-registered. That is, that all datasets are in the same coordinate space such that a coordinates in one video correspond to the same location in the other. This is **essential** for this analysis process to work correctly. At the moment, **𝑓(Cell)** is designed around only en-face imaging devices, and so all analysis approaches are intensity-based. This is likely to change in the future, as our group collaborates and uses our own phase-based methods for analysis- so for those of you looking to analyze phase-based optoretinograms, stay tuned...
 
-## Analysis Flowchart
+Below are the steps in the analysis portion of **𝑓(Cell)**, where optional steps are indicated by dashed lines:
+
 ```mermaid
 flowchart TD
 
+
     A(Load Dataset) --> B([Parse Tags/Metadata])
-    B([Parse Tags/Metadata])  --> C([Normalize Dataset])
+    B([Parse Tags/Metadata])  --> Ba([Gaussian Blur])
+    Ba([Gaussian Blur])  --> C([Normalize Dataset])
     C([Normalize Dataset])  --> D([Segment Query Points / Extract ORGs])
     D([Segment Query Points / Extract ORG])  --> E([Standardize ORGs])
     E([Standardize ORGs])  --> F([Summarize ORGs])
     F([Summarize ORGs])  --> G([Extract Metrics])
     G([Extract Metrics])  --> H(Display/Output Results)
-
     
+    
+    classDef optional stroke-dasharray:4 5;
+
+
     click B "https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing" "Tag Parsing"
     click C "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#data-normalization" "Normalize Data"
     click D "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#query-point-segmentation" "Query Point Segmentation"
@@ -21,7 +27,11 @@ flowchart TD
     click G "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Metrics" "Metrics"
     click H "https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Display-Parameters" "Display Results"
 
+    class Ba,C,G,H optional;
+
 ```
+
+
 
 The base keys/values of the analysis JSON object follows a similar form as the [pre-analysis pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Pre-Analysis-Pipeline):
 

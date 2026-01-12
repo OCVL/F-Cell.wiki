@@ -40,7 +40,9 @@ To facilitate iORG analyses, we **highly recommend** running your dataset throug
 For advanced keys and their corresponding values, please see the [advanced section on the preanalysis pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre‐Analysis-Pipeline).
 
 ## Time for Analysis:
-There are numerous parameters that can be used in iORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in [Gaffney et. al](https://pubmed.ncbi.nlm.nih.gov/38984134/); or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
+Generally, when you are ready to analyze your dataset, you will want to mark the locations that you want to analyze. You can do this using any cone-marking software. When you have your coordinates, make sure they are in a file that matches the format described in the "queryloc_format" line of your configuration- otherwise they won't be detected by the software.
+
+There are numerous other parameters that can be used in iORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in [Gaffney et. al](https://pubmed.ncbi.nlm.nih.gov/38984134/); or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
 
 A basic analysis json section will contain a few json objects that look like the following:
 
@@ -61,8 +63,8 @@ A basic analysis json section will contain a few json objects that look like the
 | Key | Parent Key | Type |   Options   | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"video_format"` | `"analysis"` | `"string"`   | `parse-augmented string` | The filename format of the **video** (e.g. avi, mp4, etc) associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
-| `"mask_format"` | `"analysis"` | `"string"` | `parse-augmented string` | The filename format of the **video of masks** associated with the video. Consists of a video of binary masks that describes the valid region in the video. Uses tag formatting to extract file-specific metadata. |
-| `"mask_format"` | `"analysis"` | `"string"` | `parse-augmented string` | The filename format of the averaged image associated with a single acquisition. Uses tag formatting to extract file-specific metadata. |
+| `"image_format"` | `"analysis"` | `"string"`   | `parse-augmented string` | The filename format of the **super-average image** associated with the co-aligned datasets. Uses tag formatting to extract file-specific metadata. |
+| `"queryloc_format"` | `"analysis"` | `"string"`   | `parse-augmented string` | The filename format of the **coordinate files** (e.g. csv, txt, dat, etc) that you want to use to analyze your datasets. Uses tag formatting to extract file-specific metadata. |
 | `"metadata"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters for the [metadata](basic-metadata-keys-and-values) associated with the dataset. 
 | `"analysis_params"` | `"analysis"` | `JSON Object` | `none` | A JSON object holding parameters determining how the provided video data is analyzed by F(Cell). Our default values come from the values described in [Gaffney et. al (2024)](https://doi.org/10.3389/fopht.2024.1373549) |
 | `"display_params"` | `"analysis_params"` | `JSON Object` | `none` | A JSON object inside `"analysis_params"` that defines what data will be [displayed](basic-display-keys-and-values) and how. |

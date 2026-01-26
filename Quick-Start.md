@@ -1,5 +1,14 @@
-# Quick Start:
+# How to obtain ORGs from your data:
 
+1. Align each of your videos using your favorite processing software- can be strip registration, full frame, whatever!
+2. Download and unzip the most recent version of 𝑓(Cell) [here](https://github.com/OCVL/F-Cell/releases).
+2. Create a [configuration file](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#the-configuration-file) that both describes the filename format of your data, and how you would like to align and analyze the datasets.
+3. Put all of the data you want to analyze in one folder, and run the pre-analysis pipeline program [pipeline.exe](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#preparing-your-data-for-iorgs-the-pre-analysis-pipeline).
+4. To extract and analyze ORGs, run the ORG analysis program [iORG_summary_analysis.exe](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#time-for-analysis).
+
+
+
+ 
 ## The configuration file:
 At present, all user-facing functionality of 𝑓(Cell) depends on a json-based configuration file. The version that we cover here can be found in the config_files directory, or on Github [here](https://github.com/OCVL/F-Cell/blob/master/config_files/quick_start_template.json):
 

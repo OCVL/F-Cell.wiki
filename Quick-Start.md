@@ -94,7 +94,7 @@ This corresponds to the following key/value pairs, where options for each are in
 | `"analysis"` | `none` | `JSON Object` | `none` | A JSON object holding parameters for the [analysis](#basic-analysis-keys-and-values) portion of F(Cell).|
 
 
-# Basic pre-analysis alignment stage keys and values:
+## Basic pre-analysis alignment stage keys and values:
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |

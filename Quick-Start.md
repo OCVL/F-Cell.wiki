@@ -3,7 +3,7 @@
 1. Align each of your videos using your favorite processing software- can be strip registration, full frame, whatever!
 2. Download and unzip the most recent version of 𝑓(Cell) [here](https://github.com/OCVL/F-Cell/releases).
 2. Create a [configuration file](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#the-configuration-file) that both describes the filename format of your data, and how you would like to align and analyze the datasets.
-3. Put all of the data you want to analyze in one folder, and run the pre-analysis pipeline program [pipeline.exe](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#preparing-your-data-for-iorgs-the-pre-analysis-pipeline).
+3. Put all of the data you want to analyze in one folder, and run the pre-analysis pipeline program [pipeline.exe](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#preparing-your-data-for-iorgs-the-pre-analysis-stage).
 4. To extract and analyze ORGs, run the ORG analysis program [iORG_summary_analysis.exe](https://github.com/OCVL/F-Cell/wiki/Quick-Start/#time-for-analysis).
 
 

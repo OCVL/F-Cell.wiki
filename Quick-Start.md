@@ -10,7 +10,56 @@
 
  
 ## The configuration file:
-At present, all user-facing functionality of 𝑓(Cell) depends on a json-based configuration file. The version that we cover here can be found in the config_files directory, or on Github [here](https://github.com/OCVL/F-Cell/blob/master/config_files/quick_start_template.json):
+At present, all user-facing functionality of 𝑓(Cell) depends on a json-based configuration file. We fully appreciate that nobody wants to make a configuration file manually. Too many opportunities to misplace a number, then suddenly your analysis is borked. So, we created a graphical configuration generator that you can use to make your files. You can make them in "simple mode"- shown here- but you can also run it in an advanced mode, which shows you all possible bells, knobs, and whistles that you can adjust in the software.
+
+Without further ado, lets walk on through. When you start `config_generator.exe`, you will be presented with the following:
+<img width="626" height="394" alt="Step0" src="https://github.com/user-attachments/assets/a6145a83-5129-4b25-954d-f2407d657492" />
+
+Just select "**Create New Configuration**", and press "**Next**".
+
+<img width="626" height="394" alt="Step1" src="https://github.com/user-attachments/assets/5548aeb7-f9c2-4368-b601-1f6fe15ea2f4" />
+
+Then select "**Simple Generation**", and press "**Next**"- or, if you're feeling daring, click on "**Advanced Generation**" and see how far the rabbit hole goes...
+
+<img width="626" height="394" alt="Step2" src="https://github.com/user-attachments/assets/a317e6c7-9f74-4965-bc35-ef71c069f557" />
+
+At this screen, you'll be allowed to specify the version of the json file, and a description of it, as a message for your future self. Then press "**Next**"
+
+<img width="626" height="394" alt="Step3" src="https://github.com/user-attachments/assets/9c45e677-1a0a-4d20-a57b-6cc2c9b0930b" />
+
+On this page, you'll first need to specify the format of your data for the alignment/pre-analysis stage, by using a mixture of fixed text (like underscores, or the file extension) and **tags** (essentially variables) that we use to automatically grab information from your filenames. If you click on the "**Edit...**" button next to any of the filename types, you can input the format of your data.
+
+<img width="413" height="331" alt="Step3a" src="https://github.com/user-attachments/assets/23c4d15e-c50d-4154-9c02-d5c75d5f4ea3" />
+
+The above image is of the format editor for a filename. In this window, you can construct a filename format by adding or removing pieces of the filename that carry meaning for your lab. You can always click on each element to see what it stores, or you can refer to the [tag parsing](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) page to learn more.
+
+Often times, we can collect data from multiple modalities simultaneously but not wish to work with all of it. So, once you've created your filename formats, you can (**optionally**) specify which modalities you would like to use in the alignment/pre-analysis stage.
+
+<img width="380" height="382" alt="Step3d" src="https://github.com/user-attachments/assets/f717b1b6-917a-4fdd-98aa-f244ccf21f79" />
+
+In this window, you can specify what modalities you have by simply adding them to a list. Here we're adding both Apples _and_ Oranges to the list, and we'll ignore all other modalities.
+
+You can also specify how you'd like all of the output data to be grouped for purposes of alignment or analysis. This also determines the folder structure that the software uses when outputting the aligned data. In our group, we commonly group by ({LocX},{LocY}) because we want to ensure that when the data is being aligned and/or analyzed, that we can reasonably do so.
+
+<img width="626" height="394" alt="Step3c" src="https://github.com/user-attachments/assets/11f943b0-0e74-4fb6-80cf-dec0cea0bc69" />
+
+Once you've completed all these steps, you get something like this. 
+
+<img width="626" height="394" alt="Step4" src="https://github.com/user-attachments/assets/efd96533-5e1a-4886-b59c-a5e76a24a158" />
+
+Clicking "**Next**" brings you to a similar window, except now you are specifying the format for data ready for analysis.
+
+
+<img width="626" height="394" alt="Step5" src="https://github.com/user-attachments/assets/80c0cd31-9ea0-473a-ab9f-e6eff5e1e947" />
+
+When you specify your analysis data formats, the software brings you to a screen that summarizes all of your choices, and lets you save the data. You might notice that we didn't give you many options with regards to the analysis parameters themselves; that's because this is the simple mode! If you want access to all of the possible parameters, feel free to save the configuration file you made here, and re-open it with the software. This will give you full access to all of the bells and whistles we have.
+
+
+Happy analyzing!
+
+
+## For the risk-takers and intermediate users: Manually creating a configuration file:
+The version that we cover here can be found in the config_files directory, or on Github [here](https://github.com/OCVL/F-Cell/blob/master/config_files/quick_start_template.json):
 
 The base format of the configuration json has the following structure:
 

@@ -25,6 +25,9 @@ Then select "**Simple Generation**", and press "**Next**"- or, if you're feeling
 
 At this screen, you'll be allowed to specify the version of the json file, and a description of it, as a message for your future self. Then press "**Next**"
 
+### Preparing your data for iORGs: The pre-analysis stage
+To facilitate iORG analyses, we **highly recommend** running your dataset through our pre-analysis pipeline. The pipeline is designed to co-register all of your prior, separately registered videos to a common reference, so that they can be easily analyzed in multiple dimensions. It also serves to automatically group videos based on their filename properties, for easier analysis and consideration of multiple groups. 
+
 <img width="626" height="394" alt="Step3" src="https://github.com/user-attachments/assets/9c45e677-1a0a-4d20-a57b-6cc2c9b0930b" />
 
 On this page, you'll first need to specify the format of your data for the alignment/pre-analysis stage, by using a mixture of fixed text (like underscores, or the file extension) and **tags** (essentially variables) that we use to automatically grab information from your filenames. If you click on the "**Edit...**" button next to any of the filename types, you can input the format of your data.
@@ -49,10 +52,17 @@ Once you've completed all these steps, you get something like this.
 
 Clicking "**Next**" brings you to a similar window, except now you are specifying the format for data ready for analysis.
 
+### Time for Analysis:
+Generally, when you are ready to analyze your dataset, you will want to mark the locations that you want to analyze. You can do this using any cone-marking software. When you have your coordinates, make sure they are in a file that matches the format described in the "queryloc_format" line of your configuration- otherwise they won't be detected by the software.
+
 
 <img width="626" height="394" alt="Step5" src="https://github.com/user-attachments/assets/80c0cd31-9ea0-473a-ab9f-e6eff5e1e947" />
 
-When you specify your analysis data formats, the software brings you to a screen that summarizes all of your choices, and lets you save the data. You might notice that we didn't give you many options with regards to the analysis parameters themselves; that's because this is the simple mode! If you want access to all of the possible parameters, feel free to save the configuration file you made here, and re-open it with the software. This will give you full access to all of the bells and whistles we have.
+When you specify your analysis data formats, the software brings you to a screen that summarizes all of your choices, and lets you save the data.
+
+You might notice that we didn't give you many options with regards to the analysis parameters themselves; that's because this is _**Simple**_ mode! There are numerous other parameters that can be set in ORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in [Gaffney et. al](https://pubmed.ncbi.nlm.nih.gov/38984134/); or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
+
+If you want access to all of the possible parameters, feel free to save the configuration file you made here, and re-open it with the software. This will give you access to all of the bells and whistles we have. 
 
 
 Happy analyzing!
@@ -84,11 +94,7 @@ This corresponds to the following key/value pairs, where options for each are in
 | `"analysis"` | `none` | `JSON Object` | `none` | A JSON object holding parameters for the [analysis](#basic-analysis-keys-and-values) portion of F(Cell).|
 
 
-## Preparing your data for iORGs: The pre-analysis pipeline
-To facilitate iORG analyses, we **highly recommend** running your dataset through our pre-analysis pipeline. The pipeline is designed to co-register all of your prior, separately registered videos to a common reference, so that they can be easily analyzed in multiple dimensions. It also serves to automatically group videos based on their filename properties, for easier analysis and consideration of multiple groups. Basic configuration keys/values for this section are as follows:
-
-
-### Basic pre-analysis keys and values:
+# Basic pre-analysis alignment stage keys and values:
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
@@ -97,10 +103,7 @@ To facilitate iORG analyses, we **highly recommend** running your dataset throug
 
 For advanced keys and their corresponding values, please see the [advanced section on the preanalysis pipeline](https://github.com/OCVL/F-Cell/wiki/Advanced:-Pre‐Analysis-Pipeline).
 
-## Time for Analysis:
-Generally, when you are ready to analyze your dataset, you will want to mark the locations that you want to analyze. You can do this using any cone-marking software. When you have your coordinates, make sure they are in a file that matches the format described in the "queryloc_format" line of your configuration- otherwise they won't be detected by the software.
-
-There are numerous other parameters that can be used in iORG analysis, many of them may be unique to your particular model system (human/macaque/tree shrew/squirrel), but most of them are fairly well conserved across species. The default values we use for analyses are published in [Gaffney et. al](https://pubmed.ncbi.nlm.nih.gov/38984134/); or, if you prefer to sift through it yourself, the [meao_before_2024.json](https://github.com/OCVL/F-Cell/blob/master/config_files/meao_before_2024.json) configuration file.
+## Basic analysis stage structure:
 
 A basic analysis json section will contain a few json objects that look like the following:
 

@@ -1,6 +1,6 @@
 Nearly all of the analyses performed by **𝑓(Cell)** produce graphical plots or images of the results. In this section, we will go through the different outputs available in this version of **𝑓(Cell)**, as well as how to modify their appearance.
 
-## Displaying the Data from **𝑓(Cell)**
+## Displaying the data created by **𝑓(Cell)**
 
 There are numerous possible outputs:
 1. A "population-based" summary of the iORGs, where all summaries are displayed overlapping on a single plot.
@@ -8,18 +8,39 @@ There are numerous possible outputs:
 3. "Individual-cell" summaries of the iORGs, where all acquisitions for each query location are combined, then displayed in aggregate (e.g. a histogram).
 4. "Individual-cell" summaries of the iORGs, where all acquisitions for each query location are combined, then displayed overlapping on a single plot.
 
+Each of the JSON objects corresponding to these outputs can be seen below:
 
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
-| `"legend"` | `"axes"` | `boolean` | `(**false**, true)` | Whether or not to display the plot's legend. |
 | `"pop_summary_overlap"` | `"display_params"` | `JSON Object` | `none` | A JSON object holding parameters for to the "population-based" summary of the iORGs. |
 | `"pop_summary_seq"` | `"display_params"` | `JSON Object` | `none` | A JSON object holding parameters for "population-based" summary of the iORGs, but plotted "end-to-end" |
 | `"indiv_summary"` | `"display_params"` | `JSON Object` | `none` | A JSON object holding parameters for individual-cell" summaries of the iORGs. |
 | `"indiv_summary_overlap"` | `"display_params"` | `JSON Object` | `none` | A JSON object holding parameters for individual-cell" summaries of the iORGs, plotted overlapping each other. |
 
+### Population-based summary of ORGs
+
+The population-based summary of ORGs was one of the first methods of summarizing ORG data, and presented in Cooper et. al. 2017. We provide numerous ways of visualizing these signals, depending on your specific needs. Examples of each are shown below.
+
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"stimulus"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display population-summarized ORG data that was obtained during a stimulus, but WASN'T made relative to the control data. Shown [here](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Analysis-Display-Parameters/_edit#stimulus-only-control-only-and-relativized-population-org-summaries). |
+| `"control"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display population-summarized ORG data that was obtained without delivering a stimulus. Shown [here](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Analysis-Display-Parameters/_edit#stimulus-only-control-only-and-relativized-population-org-summaries). |
+| `"relative"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display population-summarized ORG data that was obtained during a stimulus, but WAS made relative to the control data, via any of the methods described in the [ORG summary](https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary) section. Shown [here](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Analysis-Display-Parameters/_edit#stimulus-only-control-only-and-relativized-population-org-summaries). |
+| `"pooled"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display the pooled population-summarized ORG data, where the average +- 1 confidence is displayed. Shown [here](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Analysis-Display-Parameters/_edit#pooled-ORG-summaries). |
+| `"cross_group"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display the pooled population-summarized ORG data on a separate plot, across groups. (Example: plotting ORG summaries from multiple eccentricities on the same plot) |
+| `"annotations"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display metric annotations on the pooled population-summarized ORG data. |
+| `"axes"` | `"pop_summary_overlap"` | `JSON Object` | `none` | A JSON object holding parameters that control the appearance of the plots in this JSON object. |
+
+#### **Examples:**
+
+##### Stimulus-only, control-only, and relativized population ORG summaries:
+<img width="1500" height="400" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127" src="https://github.com/user-attachments/assets/4ed9f0e2-6b64-4a4d-bcc4-304b606a6403" />
+
+##### Pooled ORG summaries (shading is +- 1 CI):
+<img width="400" height="400" alt="00-33388_(-4,-0 2)_760nm_pooled_pop_iORG_rms_20250919_214127" src="https://github.com/user-attachments/assets/8f1ea404-f553-442d-9010-2446263e038b" />
 
 
-## The Axes Object
+### Axes objects
 
 Each of the above outputs can have its plot appearances extensively customized.
 

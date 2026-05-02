@@ -34,7 +34,7 @@ The population-based summary of ORGs was one of the first methods of summarizing
 #### **Examples:**
 
 ##### Stimulus-only, control-only, and relativized population ORG summaries:
-<img width="1500" height="400" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127" src="https://github.com/user-attachments/assets/4ed9f0e2-6b64-4a4d-bcc4-304b606a6403" />
+<img width="1500" height="500" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127" src="https://github.com/user-attachments/assets/4ed9f0e2-6b64-4a4d-bcc4-304b606a6403" />
 
 ##### Pooled ORG summaries (shading is +- 1 CI):
 <img width="400" height="400" alt="00-33388_(-4,-0 2)_760nm_pooled_pop_iORG_rms_20250919_214127" src="https://github.com/user-attachments/assets/8f1ea404-f553-442d-9010-2446263e038b" />

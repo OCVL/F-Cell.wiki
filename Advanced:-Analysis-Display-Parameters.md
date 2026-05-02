@@ -17,10 +17,11 @@ Each of the JSON objects corresponding to these outputs can be seen below:
 | `"indiv_summary"` | `"display_params"` | `JSON Object` | `none` | A JSON object holding parameters for individual-cell" summaries of the iORGs. |
 | `"indiv_summary_overlap"` | `"display_params"` | `JSON Object` | `none` | A JSON object holding parameters for individual-cell" summaries of the iORGs, plotted overlapping each other. |
 
-### Population-based summary of ORGs
+## Population-based summary of ORGs:
 
 The population-based summary of ORGs was one of the first methods of summarizing ORG data, and presented in Cooper et. al. 2017. We provide numerous ways of visualizing these signals, depending on your specific needs. Examples of each are shown below.
 
+### Displaying all population-based summaries on the same plot:
 | Key | Parent Key | Type | Options | Description |
 | :---: | :---: | :---: | :--------: | :--- |
 | `"stimulus"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display population-summarized ORG data that was obtained during a stimulus, but WASN'T made relative to the control data. Shown [here](https://github.com/OCVL/F-Cell/wiki/Advanced%3A-Analysis-Display-Parameters/_edit#stimulus-only-control-only-and-relativized-population-org-summaries). |
@@ -31,14 +32,28 @@ The population-based summary of ORGs was one of the first methods of summarizing
 | `"annotations"` | `"pop_summary_overlap"` | `boolean` | `(**false**, true)` | Whether or not to display metric annotations on the pooled population-summarized ORG data. |
 | `"axes"` | `"pop_summary_overlap"` | `JSON Object` | `none` | A JSON object holding parameters that control the appearance of the plots in this JSON object. |
 
-#### **Examples:**
+      "pop_summary_seq": {
+        "stimulus": false,
+        "relative": false,
+        "num_in_seq": 14,
 
-##### Stimulus-only, control-only, and relativized population ORG summaries:
-<img width="1500" height="300" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127" src="https://github.com/user-attachments/assets/4ed9f0e2-6b64-4a4d-bcc4-304b606a6403" />
+### Displaying all population-based summaries on the same plot:
+| Key | Parent Key | Type | Options | Description |
+| :---: | :---: | :---: | :--------: | :--- |
+| `"stimulus"` | `"pop_summary_seq"` | `boolean` | `(**false**, true)` | Whether or not to display population-summarized ORG data in a sequence of plots that was obtained during a stimulus, but WASN'T made relative to the control data. |
+| `"relative"` | `"pop_summary_seq"` | `boolean` | `(**false**, true)` | Whether or not to display population-summarized ORG data in a sequence of plots that was obtained during a stimulus, but WAS made relative to the control data, via any of the methods described in the [ORG summary](https://github.com/OCVL/F-Cell/wiki/Advanced:-Analysis-Parameters#org-summary) section. |
+| `"num_in_seq"` | `"pop_summary_seq"` | `int` | `**null**` | The number of acquisitions in a single trial. The software will place a population summary in  a given plot by calculating the modulus of this value and the difference between the lowest [VidNum](https://github.com/OCVL/F-Cell/wiki/Advanced:-Tag-Parsing) of the stimulus datasets, and the current dataset. |
+| `"axes"` | `"pop_summary_seq"` | `JSON Object` | `none` | A JSON object holding parameters that control the appearance of the plots in this JSON object. |
 
-##### Pooled ORG summaries (shading is +- 1 CI):
+### **Examples:**
+
+#### Stimulus-only, control-only, and relativized population ORG summaries:
+<img width="1248" height="500" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127_nolegend-01" src="https://github.com/user-attachments/assets/c961aebf-3212-491d-9ca8-cf3adc73215a" />
+
+#### Pooled ORG summaries (shading is +- 1 CI):
 <img width="400" height="400" alt="00-33388_(-4,-0 2)_760nm_pooled_pop_iORG_rms_20250919_214127" src="https://github.com/user-attachments/assets/8f1ea404-f553-442d-9010-2446263e038b" />
 
+## Population-based summary of ORGs:
 
 ### Axes objects
 

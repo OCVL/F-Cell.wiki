@@ -43,7 +43,7 @@ The population-based summary of ORGs was one of the first methods of summarizing
 ### Examples:
 
 #### Stimulus-only, control-only, and relativized population ORG summaries:
-<img width="1248" height="500" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127_nolegend-01" src="https://github.com/user-attachments/assets/c961aebf-3212-491d-9ca8-cf3adc73215a" />
+<img width="831" height="333" alt="00-33388_(-4,-0 2)_760nm_pop_iORG_rms_overlapping_conecoords_20250919_214127_nolegend-01" src="https://github.com/user-attachments/assets/c961aebf-3212-491d-9ca8-cf3adc73215a" />
 
 #### Pooled ORG summaries (shading is +- 1 CI):
 <img width="400" height="400" alt="00-33388_(-4,-0 2)_760nm_pooled_pop_iORG_rms_20250919_214127" src="https://github.com/user-attachments/assets/8f1ea404-f553-442d-9010-2446263e038b" />
@@ -63,7 +63,7 @@ The individual query locations were first presented in Cooper et. al. 2020. We p
 ### Examples:
 
 #### Histograms of metrics extracted from individual-query-location summaries:
-<img width="1200" height="800" alt="00-33388_(-4,-0 2)_760nm_indiv_iORG_rms_metric_histograms_20250919_214127" src="https://github.com/user-attachments/assets/3d1d71a8-4c8a-4227-b718-0c54352d4ad4" />
+<img width="831" height="666" alt="00-33388_(-4,-0 2)_760nm_indiv_iORG_rms_metric_histograms_20250919_214127" src="https://github.com/user-attachments/assets/3d1d71a8-4c8a-4227-b718-0c54352d4ad4" />
 
 #### Cumulative histograms of metrics extracted from individual-query-location summaries:
 
